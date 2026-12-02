@@ -11,6 +11,19 @@ aoi:
   wards_path: data/processed/vectors/wards.gpkg
   buffer_km: 8
 
+wards:
+  # Current Greater Bengaluru Authority boundary vintage (369 wards, 2025 final map).
+  # This extends beyond the older BBMP-only ward datasets; revisit if the course
+  # proposal explicitly requires the older BBMP boundary.
+  source_file: data/raw/gba_wards_2025.geojson
+  vintage: GBA final ward delimitation 2025 (369 wards)
+  analysis_basis: Apply this fixed boundary set to all historical epochs.
+  expected_count: 369
+  source_page: https://data.opencity.in/dataset/gba-wards-delimitation-2025
+  source_resource: https://data.opencity.in/dataset/gba-wards-delimitation-2025/resource/9013d656-8051-4e2d-9648-46efd0d86d3d
+  download_url: https://data.bharatlas.com/admin/wards-bengaluru-gba/wards_bengaluru_gba.a181f1d8.geojson
+  mirror_page: https://bharatlas.com/view/wards_bengaluru_gba
+
 season:
   months: [1, 4]
 
@@ -95,3 +108,8 @@ gee:
   project_env: GEE_PROJECT
   drive_folder: heatscape
   asset_root: heatscape
+
+ancillary:
+  worldpop_collection: WorldPop/GP/100m/R2025A/v1/pop
+  worldpop_target_years: [2005, 2015, 2025]
+  modis_collection: MODIS/061/MOD11A2

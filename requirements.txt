@@ -24,3 +24,4 @@ streamlit
 streamlit-folium
 pyyaml
 python-dotenv
+requests

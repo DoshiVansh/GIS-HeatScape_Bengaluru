@@ -1,1 +1,142 @@
-{}
+{
+  "n_wards": {
+    "value": 369,
+    "note": "GBA final ward delimitation 2025 (369 wards)"
+  },
+  "aoi_core_area_km2": {
+    "value": 717.209573362693,
+    "note": "Projected area in EPSG:32643"
+  },
+  "scene_count.1995": {
+    "value": 7,
+    "note": "Post-filter Landsat scenes in Jan-Apr window"
+  },
+  "masked_fraction.1995": {
+    "value": 8.29277423856244e-06,
+    "note": "Missing fraction across composite bands and AOI"
+  },
+  "lst.p2_c.1995": {
+    "value": 26.688610339287308,
+    "note": "Pre-export Landsat LST percentile"
+  },
+  "lst.p98_c.1995": {
+    "value": 37.936767686935774,
+    "note": "Pre-export Landsat LST percentile"
+  },
+  "lst.min_c.1995": {
+    "value": 21.394418716430664,
+    "note": "Pre-export Landsat LST minimum"
+  },
+  "lst.max_c.1995": {
+    "value": 44.62841033935547,
+    "note": "Pre-export Landsat LST maximum"
+  },
+  "scene_count.2005": {
+    "value": 11,
+    "note": "Post-filter Landsat scenes in Jan-Apr window"
+  },
+  "masked_fraction.2005": {
+    "value": 9.75620498654405e-07,
+    "note": "Missing fraction across composite bands and AOI"
+  },
+  "lst.p2_c.2005": {
+    "value": 30.188292846050903,
+    "note": "Pre-export Landsat LST percentile"
+  },
+  "lst.p98_c.2005": {
+    "value": 42.68649785814626,
+    "note": "Pre-export Landsat LST percentile"
+  },
+  "lst.min_c.2005": {
+    "value": 22.732572555541992,
+    "note": "Pre-export Landsat LST minimum"
+  },
+  "lst.max_c.2005": {
+    "value": 50.22029113769531,
+    "note": "Pre-export Landsat LST maximum"
+  },
+  "scene_count.2015": {
+    "value": 20,
+    "note": "Post-filter Landsat scenes in Jan-Apr window"
+  },
+  "masked_fraction.2015": {
+    "value": 0.0,
+    "note": "Missing fraction across composite bands and AOI"
+  },
+  "lst.p2_c.2015": {
+    "value": 32.4383327072668,
+    "note": "Pre-export Landsat LST percentile"
+  },
+  "lst.p98_c.2015": {
+    "value": 42.43600081667118,
+    "note": "Pre-export Landsat LST percentile"
+  },
+  "lst.min_c.2015": {
+    "value": 23.747724533081055,
+    "note": "Pre-export Landsat LST minimum"
+  },
+  "lst.max_c.2015": {
+    "value": 54.47230529785156,
+    "note": "Pre-export Landsat LST maximum"
+  },
+  "scene_count.2025": {
+    "value": 44,
+    "note": "Post-filter Landsat scenes in Jan-Apr window"
+  },
+  "masked_fraction.2025": {
+    "value": 0.0,
+    "note": "Missing fraction across composite bands and AOI"
+  },
+  "lst.p2_c.2025": {
+    "value": 32.43921005194992,
+    "note": "Pre-export Landsat LST percentile"
+  },
+  "lst.p98_c.2025": {
+    "value": 42.061274097528404,
+    "note": "Pre-export Landsat LST percentile"
+  },
+  "lst.min_c.2025": {
+    "value": 25.581493377685547,
+    "note": "Pre-export Landsat LST minimum"
+  },
+  "lst.max_c.2025": {
+    "value": 51.14999008178711,
+    "note": "Pre-export Landsat LST maximum"
+  },
+  "modis.scene_count.2005": {
+    "value": 46,
+    "note": "MOD11A2 scenes in matching Jan-Apr window"
+  },
+  "modis.scene_count.2015": {
+    "value": 46,
+    "note": "MOD11A2 scenes in matching Jan-Apr window"
+  },
+  "modis.scene_count.2025": {
+    "value": 46,
+    "note": "MOD11A2 scenes in matching Jan-Apr window"
+  },
+  "worldpop.source_year.2005": {
+    "value": 2015,
+    "note": "Nearest available year from WorldPop/GP/100m/R2025A/v1/pop"
+  },
+  "worldpop.source_year.2015": {
+    "value": 2015,
+    "note": "Nearest available year from WorldPop/GP/100m/R2025A/v1/pop"
+  },
+  "worldpop.source_year.2025": {
+    "value": 2025,
+    "note": "Nearest available year from WorldPop/GP/100m/R2025A/v1/pop"
+  },
+  "osm.count.roads": {
+    "value": 245647,
+    "note": "OpenStreetMap feature count"
+  },
+  "osm.count.parks": {
+    "value": 3694,
+    "note": "OpenStreetMap feature count"
+  },
+  "osm.count.water": {
+    "value": 6148,
+    "note": "OpenStreetMap feature count"
+  }
+}

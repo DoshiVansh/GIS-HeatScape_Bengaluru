@@ -2,8 +2,8 @@
 
 import os
 
-from sqlalchemy import URL, create_engine, text
 from dotenv import load_dotenv
+from sqlalchemy import URL, create_engine, text
 
 
 def main() -> None:
