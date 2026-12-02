@@ -37,3 +37,7 @@ release/*
 
 # Local database
 pgdata/
+
+*.egg-info/
+
+*.egg-info/
