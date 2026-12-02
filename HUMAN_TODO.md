@@ -5,3 +5,5 @@
 - [ ] T-0.5 Start Docker Desktop, run `docker compose up -d db`, then `python scripts/00_smoke_postgis.py`.
 - [ ] T-0.7 Confirm study scope with the team and submit the course proposal.
 - [ ] T-0.2 Push the completed scaffold to GitHub and confirm every teammate can clone/pull and run the Phase 0 check.
+- [x] T-1.1 Owner confirmed the selected 2025 GBA boundary vintage.
+- [x] T-1.1–1.4, 1.6–1.8 Phase 1 preparation completed: wards/AOI/grid created; GEE exports, ancillary assets and grid verified; roads/parks/water saved; visual QA recorded. OSM buildings are deliberately omitted due to laptop RAM limits.

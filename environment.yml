@@ -6,6 +6,7 @@ dependencies:
   - pip
   - pyyaml
   - python-dotenv
+  - requests
   - numpy
   - pandas
   - geopandas

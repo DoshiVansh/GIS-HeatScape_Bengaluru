@@ -1,1 +1,24 @@
-{}
+{
+  "xmin": 758910,
+  "ymin": 1412130,
+  "xmax": 810060,
+  "ymax": 1462350,
+  "ncols": 1705,
+  "nrows": 1674,
+  "crs": "EPSG:32643",
+  "pixel_size": 30,
+  "grid_origin_x": 758910,
+  "grid_origin_y": 1462350,
+  "crs_transform": [
+    30,
+    0,
+    758910,
+    0,
+    -30,
+    1462350
+  ],
+  "native_grid_exceptions": [
+    "worldpop_*.tif"
+  ],
+  "aoi_path": "data/processed/vectors/aoi_analysis_utm.gpkg"
+}

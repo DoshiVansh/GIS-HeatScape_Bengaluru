@@ -102,7 +102,7 @@ flowchart LR
     end
 
     subgraph P1["Phase 1 outputs"]
-        O1["data/processed/rasters/\ncomposite_YYYY.tif, ndvi/ndbi/mndwi, lst"]
+        O1["Earth Engine assets\ncomposite_YYYY, lst_YYYY"]
         O2["data/processed/vectors/\nwards.gpkg, osm_*.gpkg"]
     end
 
@@ -260,9 +260,13 @@ All rasters must be exported with identical `crs`, `scale` and `crsTransform` so
 1. Compute the analysis AOI bounds in EPSG:32643 and **snap** them outward to multiples of 30 m: `xmin = floor(xmin/30)*30`, `ymax = ceil(ymax/30)*30`.
 2. Store `grid_origin_x`, `grid_origin_y`, `ncols`, `nrows` in `config/grid.json` (written by `scripts/00_make_grid_spec.py`).
 3. Every export uses `crsTransform=[30, 0, xmin, 0, -30, ymax]`, `crs="EPSG:32643"`, `region=aoi`.
-4. `tests/test_grid_alignment.py` opens every `*.tif` in `data/processed/rasters/` and asserts identical transform, shape and CRS.
+4. `scripts/04_verify_gee_grid.py` checks every aligned Earth Engine raster asset for the same CRS and transform. `tests/test_grid_alignment.py` also checks any optional local GeoTIFF copies.
 
 Pixel area is then exactly 900 m², so `area_km2 = pixel_count * 900 / 1e6`.
+
+### C.3.1 Raster residency (default)
+
+Keep Landsat composites, LULC, LST, DEM, slope, MODIS and WorldPop images as Earth Engine assets. Do not download satellite GeoTIFFs for the standard workflow. Run pixel-level classification, map algebra, zonal reductions and raster QA against the EE assets. Export compact CSV/GeoJSON summaries (training samples, 500 m cell features, ward/year statistics and scenario tables) for Python, PySAL, SHAP and PostGIS. Drive GeoTIFF copies are opt-in for workflows that specifically require local raster files. Ward and OSM vectors remain local for GIS review and PostGIS; the ward boundary input itself is a small vector file.
 
 ## C.4 Naming conventions
 
@@ -390,7 +394,7 @@ heatscape/
 | Remote sensing and cloud compute | Google Earth Engine (Python `earthengine-api` + `geemap`; JS Code Editor for the App) | No big downloads, free for research |
 | Raster and vector | `rasterio`, `rasterstats`, `geopandas`, `shapely`, `pyproj`, `numpy`, `pandas` | Standard Python GIS |
 | ML and stats | `scikit-learn`, `statsmodels` (VIF, OLS), `shap`, `libpysal`, `esda`, optional `mgwr` | RF, explainability, spatial statistics |
-| OSM access | `osmnx` or a Geofabrik extract read by `pyrosm`/`geopandas` | Roads, buildings, parks, water |
+| OSM access | `osmnx`/Overpass and `geopandas` | Roads, parks, water; built-up area comes from GEE classification |
 | Spatial DB | PostgreSQL + PostGIS in Docker, `sqlalchemy`, `psycopg2-binary`, `geoalchemy2` | Spatial SQL and GiST indexing |
 | Visualisation | `matplotlib`, `contextily` (optional basemap), `folium` / `leafmap` | Figures and web maps |
 | Dashboard | Earth Engine App (MVP), Streamlit (optional), GeoServer (stretch) | Three tiers (project_idea 6.11) |
@@ -653,11 +657,11 @@ GEE project registration for non-commercial use may be required before `ee.Initi
 
 ### Tasks
 
-**T-1.1 Ward boundaries and AOI (C).** `scripts/02_fetch_vectors.py` part 1. Obtain ward polygons (DataMeet / OpenCity "Bangalore wards"). Clean: fix invalid geometries (`buffer(0)`), ensure unique `ward_id` and `ward_name`, reproject. Save `data/processed/vectors/wards.gpkg` (layer `wards`, EPSG:4326) and a UTM copy. Dissolve → core AOI; buffer by `aoi.buffer_km` in UTM → analysis AOI saved as `aoi_core.gpkg`, `aoi_analysis.gpkg`.
+**T-1.1 Ward boundaries and AOI (C).** `scripts/02_fetch_vectors.py` part 1. The selected source is the OpenCity/Greater Bengaluru Authority final 2025 ward map (369 wards; direct GeoJSON mirror and source links in `config/config.yaml`), confirmed by the project owner for this analysis. Clean: make valid geometries, assign unique `ward_id` and `ward_name`, reproject. Save `data/processed/vectors/wards.gpkg` (layer `wards`, EPSG:4326) and a UTM copy. Dissolve → core AOI; buffer by `aoi.buffer_km` in UTM → analysis AOI saved as `aoi_core.gpkg`, `aoi_analysis.gpkg`.
 *If wards are unavailable:* generate a 1 km fishnet over the core AOI named `wards.gpkg` with `ward_id = cell_id` and set `hvi.unit = "fishnet"` in config (see Part G).
 *Metric:* `n_wards`, `aoi_core_area_km2`.
 
-**T-1.2 Grid spec (A).** `scripts/00_make_grid_spec.py` implements C.3: reads `aoi_analysis.gpkg`, snaps bounds to 30 m multiples in EPSG:32643, writes `config/grid.json` with `xmin, ymax, ncols, nrows, crs, pixel_size`.
+**T-1.2 Grid spec (A).** `scripts/00_make_grid_spec.py` implements C.3: reads `aoi_analysis_utm.gpkg`, snaps bounds to 30 m multiples in EPSG:32643, writes `config/grid.json` with `xmin, ymax, ncols, nrows, crs, pixel_size` and the affine transform.
 
 **T-1.3 GEE utilities (A).** `src/heatscape/gee_utils.py`:
 ```python
@@ -706,25 +710,24 @@ def export_to_asset(img, asset_id, region, grid):   # same transform, for the da
 ```
 Notes: all L8/L9 and L5/L7 images are converted to the same band names; composites exclude LST from classification (see config).
 
-**T-1.4 Export composites (A).** `scripts/01_export_composites.py`: for each epoch export two files: `composite_{year}.tif` (bands blue…swir2, ndvi, ndbi, mndwi; float32) and `lst_{year}.tif` (single band, °C). Also export each to a GEE asset (needed by the dashboard in Phase 5). Log `scene_count.{year}` and `masked_fraction.{year}` (fraction of AOI pixels with no valid data after compositing; compute with `reduceRegion(mean)` of the mask).
-*HUMAN step:* download the exported GeoTIFFs from Google Drive folder `heatscape` into `data/processed/rasters/`; add rows to `data/MANIFEST.md`.
+**T-1.4 Export composites (A).** `scripts/01_export_composites.py`: for each epoch export `composite_{year}` (bands blue…swir2, ndvi, ndbi, mndwi; float32) and `lst_{year}` (single band, °C) as Earth Engine assets. They are the raster source of truth for later GEE work and the dashboard. Drive GeoTIFF copies are optional via `--also-drive`. Log `scene_count.{year}` and `masked_fraction.{year}` (fraction of AOI pixels with no valid data after compositing; compute with `reduceRegion(mean)` of the mask).
 
-**T-1.5 Visual QA (A, HUMAN eyes).** In QGIS (or `geemap`), overlay each composite on a basemap in true colour and false colour (NIR-red-green). Check: no large cloud blotches, lakes dark, Cubbon Park / Lalbagh bright green in NDVI, city core high NDBI. Record findings in `results/tables/qa_notes_phase1.md`.
+**T-1.5 Visual QA (A, HUMAN eyes).** Run `gee/01_phase1_visual_qa.js` in the Code Editor. Toggle each epoch's true colour, false colour (NIR-red-green), NDVI, NDBI, MNDWI and LST layers. Check for large cloud blotches, visible vegetation at Cubbon Park/Lalbagh, distinguishable water and higher NDBI in the city core. Record findings in `results/tables/qa_notes_phase1.md`; the project owner may sign off without a second reviewer.
 
-**T-1.6 OSM layers (C).** `scripts/02_fetch_vectors.py` part 2: pull for the analysis AOI polygon: roads (`highway`), buildings, parks (`leisure=park|garden`, `landuse=recreation_ground|forest`), water (`natural=water`, `waterway`). Reproject to EPSG:32643 for storage in `osm_roads.gpkg`, `osm_buildings.gpkg`, `osm_parks.gpkg`, `osm_water.gpkg`. Log counts. *Caveat to record:* OSM building completeness varies spatially; note this limitation.
+**T-1.6 OSM layers (C).** `scripts/02_fetch_vectors.py` part 2: query the analysis AOI for roads (`highway`), parks (`leisure=park|garden`, `landuse=recreation_ground|forest`), and water (`natural=water`, `waterway`), one layer at a time. Reproject to EPSG:32643 and save `osm_roads.gpkg`, `osm_parks.gpkg`, and `osm_water.gpkg`. Do not query building polygons: that full-area Overpass response exceeds available laptop RAM. Use the GEE-derived built-up class/fraction instead. OSMnx HTTP responses are cached on disk, but each requested layer is still assembled in memory while it is processed.
 
-**T-1.7 Ancillary rasters (C).** `scripts/03_export_ancillary.py`: export on the same grid `dem.tif` (SRTM `USGS/SRTMGL1_003`), `slope.tif` (`ee.Terrain.slope`), `worldpop_{year}.tif` (use the nearest available year; WorldPop 100 m is resampled to 30 m so **sum-preserve**: export at native 100 m on a separate grid and handle in zonal stats; document your choice), `modis_lst_YYYY.tif` (MOD11A2 `LST_Day_1km`, scale 0.02 → Kelvin, minus 273.15, same Jan-Apr windows, only for years ≥ 2000: 2005, 2015, 2025; 1995 has no MODIS).
+**T-1.7 Ancillary rasters (C).** `scripts/03_export_ancillary.py`: export as Earth Engine assets on the aligned grid `dem` (SRTM `USGS/SRTMGL1_003`), `slope` (`ee.Terrain.slope`), `modis_lst_YYYY` (MOD11A2 `LST_Day_1km`, scale 0.02 → Kelvin, minus 273.15, same Jan-Apr windows, only for years ≥ 2000: 2005, 2015, 2025; 1995 has no MODIS). Export `worldpop_{year}` at nominal native 100 m on a separate grid; use the nearest available year and document it for zonal stats. Drive copies are optional with `--also-drive`.
 
-**T-1.8 Alignment test (A).** Implement `tests/test_grid_alignment.py`: iterate all `*.tif` in `data/processed/rasters/` except native-grid ancillaries listed in `config/grid.json["native_grid_exceptions"]`; assert same CRS, transform, width, height.
+**T-1.8 Alignment test (A).** Implement `tests/test_grid_alignment.py` to validate the snapped grid specification and any optional local GeoTIFFs. `scripts/04_verify_gee_grid.py` checks that all aligned Earth Engine raster assets use the same CRS and transform; WorldPop assets are expected to remain on their native grid.
 
 ### Outputs
-`wards.gpkg`, `aoi_*.gpkg`, `osm_*.gpkg`, `composite_{1995,2005,2015,2025}.tif`, `lst_{…}.tif`, `dem.tif`, `slope.tif`, WorldPop and MODIS rasters, `config/grid.json`, `results/tables/qa_notes_phase1.md`, metrics `scene_count.*`, `masked_fraction.*`, `n_wards`.
+`wards.gpkg`, `aoi_*.gpkg`, `osm_*.gpkg`, aligned Earth Engine image assets for composites/LST/DEM/slope/MODIS, native-grid WorldPop assets, optional local GeoTIFF copies, `config/grid.json`, `results/tables/qa_notes_phase1.md`, metrics `scene_count.*`, `masked_fraction.*`, `n_wards`.
 
 ### GATE 1
-- `make check PHASE=1` passes (all rasters aligned).
+- `make check PHASE=1` passes (grid spec valid; all Earth Engine assets aligned; any optional local rasters aligned).
 - `masked_fraction.{year}` < 0.10 for every epoch (else apply Part G trigger R-02).
 - LST ranges physically plausible for a Jan-Apr tropical plateau city: scene-wide 2nd-98th percentile roughly 20-50 °C; no values < 0 or > 70 °C after masking.
-- Visual QA notes written and signed off by A and one other member.
+- Visual QA observations recorded and signed off by the project owner.
 
 ### Pitfalls
 Do not mix different seasons across epochs. Landsat 7 SLC-off stripes if you add L7 for 2005: only use it to fill gaps and never alone. If `ST_B6` has many masked pixels in 1995 (missing emissivity inputs), record it, because it directly affects Phase 3.
@@ -738,7 +741,7 @@ Do not mix different seasons across epochs. Landsat 7 SLC-off stripes if you add
 - **Goal:** four validated land-cover maps (1995, 2005, 2015, 2025) and quantified change.
 - **Owner:** A (lead); everyone digitises points.
 - **Days:** 05-12. **Depends on:** Gate 1 (composites exist; label work can start earlier on Day 05).
-- **Inputs:** `composite_{year}.tif` and GEE composites, WorldCover, Dynamic World, Google Earth Pro/QGIS.
+- **Inputs:** `composite_{year}` Earth Engine assets (or optional `composite_{year}.tif` copies), WorldCover, Dynamic World, Google Earth Pro/QGIS.
 
 ### Labelling strategy (read before T-2.1)
 
@@ -779,7 +782,7 @@ Check class balance of both splits; if any class has < 20 validation points, res
 3. `img.sampleRegions(collection=train, properties=["class"], scale=30, tileScale=4)`.
 4. `ee.Classifier.smileRandomForest(numberOfTrees=cfg.lulc.rf_trees, seed=cfg.seed).train(...)`.
 5. Classify; optional 3×3 majority filter (`focalMode`) per config.
-6. Export `lulc_{year}.tif` (`uint8`, same grid) to Drive and to a GEE asset.
+6. Export `lulc_{year}` (`uint8`, same grid) to a GEE asset. A Drive GeoTIFF copy is optional.
 7. Save the feature importance (`rf.explain()`) to `results/tables/rf_lulc_importance_{year}.json`.
 
 **T-2.6 Accuracy assessment (A).** `scripts/21_accuracy.py`: evaluate on **validation points only** (sample classified image at points; do not recompute in GEE with training samples). Produce per year `results/tables/accuracy_{year}.csv` (confusion matrix, rows=reference, cols=map), plus overall accuracy, Kappa, producer's/user's accuracy and F1 per class; log `lulc.oa.{year}`, `lulc.kappa.{year}`, `lulc.f1.{year}.{class}`. Iteration loop if OA < target: (a) inspect confusion pairs (built-up vs barren is the classic one), (b) add/clean points in the confused areas, (c) add a texture band or another season composite if allowed by Part G, (d) re-run. Stop after 3 iterations and document.
@@ -793,11 +796,11 @@ def transition_matrix(a, b, n_classes=5, nodata=0):
     cnt = np.bincount(idx, minlength=n_classes**2).reshape(n_classes, n_classes)
     return cnt   # rows=from, cols=to
 ```
-For pairs (1995→2005, 2005→2015, 2015→2025, 1995→2025) save `transition_{a}_{b}.csv` in **km²** (`count*900/1e6`). Also save `area_by_class.csv` (class × year, km² and %), annual rate of change, `built_gain_km2` and a "what became built-up" breakdown (share from tree, crop/grass, barren, water). Rasterise change maps as `change_{a}_{b}.tif` (code = from*10+to) on the same grid. Log `area_km2.{class}.{year}`, `change.built_gain_km2.1995_2025`, `change.veg_to_built_km2.1995_2025`, `change.top3_transitions`.
+For pairs (1995→2005, 2005→2015, 2015→2025, 1995→2025) calculate transition histograms against the GEE assets and save `transition_{a}_{b}.csv` in **km²** (`count*900/1e6`). Also save `area_by_class.csv` (class × year, km² and %), annual rate of change, `built_gain_km2` and a "what became built-up" breakdown (share from tree, crop/grass, barren, water). Save raster change maps as GEE assets `change_{a}_{b}` (code = from*10+to) on the same grid. Log `area_km2.{class}.{year}`, `change.built_gain_km2.1995_2025`, `change.veg_to_built_km2.1995_2025`, `change.top3_transitions`.
 Sanity: sum of all class areas per year equals analysis AOI valid area (±0.1%).
 
 ### Outputs
-`lulc_{year}.tif` ×4, `change_*.tif`, `accuracy_*.csv`, `transition_*.csv`, `area_by_class.csv`, point CSVs, RF importance files, metrics.
+`lulc_{year}` and `change_*` GEE assets, `accuracy_*.csv`, `transition_*.csv`, `area_by_class.csv`, point/sample CSVs, RF importance files, metrics.
 
 ### GATE 2
 - `make check PHASE=2` passes: raster grid alignment; values ⊂ {0..5}; class areas sum correctly; every `accuracy_{year}.csv` exists.
@@ -817,11 +820,11 @@ Using `lst` as a classifier input leaks the later analysis. Validating on pixels
 - **Goal:** quantify the heat signal and its link to land cover and vegetation.
 - **Owner:** B (lead).
 - **Days:** 09-14. **Depends on:** `lst_{year}.tif` (Gate 1) and `lulc_{year}.tif` (Gate 2; start LST maps before Gate 2, finish class-wise stats after).
-- **Inputs:** `lst_{year}.tif`, `composite_{year}.tif`, `lulc_{year}.tif`, `modis_lst_*.tif`, `dem.tif`.
+- **Inputs:** `lst_{year}`, `composite_{year}`, `lulc_{year}`, `modis_lst_*` and `dem` Earth Engine assets (or optional local raster copies).
 
 ### Tasks
 
-**T-3.1 LST summary and maps (B).** `scripts/30_lst_uhi.py`: for each year compute mean, std, p5, p95 of LST over the analysis AOI (valid pixels). Log `lst.mean_c.{year}`. Save a 2×2 map figure data (render later in Phase 6).
+**T-3.1 LST summary and maps (B).** `scripts/30_lst_uhi.py`: read the GEE LST assets and compute mean, std, p5, p95 over the analysis AOI (valid pixels). Log `lst.mean_c.{year}`. Save map figure data (render later in Phase 6); do not download full rasters.
 
 **T-3.2 SUHI intensity (B).** `src/heatscape/lst_metrics.py`:
 ```python
@@ -831,7 +834,7 @@ def suhi(lst, lulc, dem, cfg, core_mask, ring_mask):
     # optional elevation filter: |dem - median(dem[urban])| <= tolerance
     return np.nanmean(lst[urban]) - np.nanmean(lst[ref]), urban.sum(), ref.sum()
 ```
-`ring_mask` = analysis AOI minus core AOI. Write `results/tables/suhi.csv` (year, urban_mean, ref_mean, SUHII, n_urban, n_ref); log `suhi.{year}`. Record the caveat that fringe areas are themselves urbanising.
+`ring_mask` = analysis AOI minus core AOI. Apply masks and reducers to the GEE assets. Write `results/tables/suhi.csv` (year, urban_mean, ref_mean, SUHII, n_urban, n_ref); log `suhi.{year}`. Record the caveat that fringe areas are themselves urbanising.
 
 **T-3.3 UTFVI (B).**
 ```python
@@ -842,11 +845,11 @@ def utfvi(lst_c):
 LEVELS = [(-np.inf, 0, "none"), (0, .005, "weak"), (.005, .010, "middle"),
           (.010, .015, "strong"), (.015, .020, "stronger"), (.020, np.inf, "strongest")]
 ```
-Save `utfvi_{year}.tif` (float32) and `utfvi_class_area_{year}.csv` (km² per level).
+Save `utfvi_{year}` as a GEE asset and `utfvi_class_area_{year}.csv` (km² per level).
 
 **T-3.4 LST by land-cover class (B).** `scripts/31_class_lst_corr.py`: mean/std LST per class per year → `results/tables/lst_by_class.csv`, log `lst.by_class_c.{class}.{year}`. Do not assume the ordering water < tree < crop < barren < built-up; report what the data shows. Also compute the built-up minus tree LST gap per year.
 
-**T-3.5 Correlations (B).** Sample 5,000 random valid pixels per year (seeded; stratify by class if needed) or use the 500 m grid later. Compute Pearson and Spearman for LST vs NDVI, NDBI, MNDWI, plus OLS slope of LST on NDVI. Output `results/tables/correlations.csv` (year, pair, pearson_r, spearman_rho, slope, n, p). Log `corr.lst_ndvi.{year}`, `corr.lst_ndbi.{year}`. Data for scatter plots: save the sample as `results/tables/corr_sample_{year}.csv`.
+**T-3.5 Correlations (B).** Sample 5,000 random valid pixels per year from GEE assets (seeded; stratify by class if needed) or use the 500 m grid later. Export only the sample table, then compute Pearson and Spearman for LST vs NDVI, NDBI, MNDWI, plus OLS slope of LST on NDVI in Python. Output `results/tables/correlations.csv` (year, pair, pearson_r, spearman_rho, slope, n, p). Log `corr.lst_ndvi.{year}`, `corr.lst_ndbi.{year}`. Save samples as `results/tables/corr_sample_{year}.csv`; do not download the full rasters.
 *Interpretation guardrail:* NDVI/NDBI are collinear; do not interpret them as independent effects here (that is Phase 4's VIF-controlled model).
 
 **T-3.6 MODIS cross-check (B).** `scripts/32_modis_check.py`: for years 2005, 2015, 2025 aggregate Landsat LST to the MODIS 1 km grid (mean of valid Landsat pixels within each MODIS cell with ≥ 50 % valid coverage) and compare against the Jan-Apr mean MOD11A2 day LST: Pearson r, bias (Landsat − MODIS), RMSE. Log `modis.r`, `modis.bias_c`, `modis.rmse_c` per year. Expected: strong spatial agreement, non-zero bias (different overpass times, resolution, emissivity). 1995 is not checkable; state that.
@@ -873,15 +876,15 @@ LST is skin temperature; never write "air temperature". Do not compare the *abso
 - **Goal:** move from maps to inference: significant hotspots, ranked drivers, ward vulnerability.
 - **Owner:** B (hotspots), C (drivers, HVI).
 - **Days:** 13-20. **Depends on:** Gates 2 and 3; OSM and ancillary layers (Gate 1).
-- **Inputs:** all rasters, `wards.gpkg`, `osm_*.gpkg`.
+- **Inputs:** GEE raster assets, `wards.gpkg`, `osm_*.gpkg`, and compact grid summary tables.
 
 ### Tasks
 
 **T-4.1 Build the 500 m grid (C).** `scripts/40_build_grid_features.py` (+ `raster_utils.py`):
 1. Create a fishnet in EPSG:32643 over the analysis AOI at `grid.cell_size_m`, keep cells intersecting the **core** AOI (decision area) but compute reference stats from the full analysis AOI separately. Columns: `cell_id`, `geometry`, `centroid`, `ward_id` (centroid-in-polygon join; cells with centroid outside all wards get `NaN`).
-2. For each year, `rasterstats.zonal_stats` (all_touched=False) for: `lst_mean` (also `lst_std`, `valid_frac`), `ndvi_mean`, `ndbi_mean`, `mndwi_mean`, and `categorical=True` on `lulc` to get `pct_built`, `pct_tree`, `pct_crop`, `pct_water`, `pct_barren`, plus `lulc_majority`.
-3. Static features (once): `elev_mean`, `slope_mean`, `pop_density` (WorldPop sum per cell ÷ cell area), OSM `bldg_frac` (building footprint area ∩ cell ÷ cell area), `road_density` (m of road per km²), `dist_water_m` and `dist_park_m` from the cell centroid to the nearest feature (`geopandas.sjoin_nearest` in UTM).
-4. Drop cells with `valid_frac < lst.min_valid_fraction_cell`. Write long/wide tables: `data/processed/vectors/grid_500m.gpkg` (layer `grid`, wide format with `_YYYY` suffixes) and `results/tables/grid_features_long.csv` (cell-year rows).
+2. Upload the grid or build it in Earth Engine, then use `reduceRegions` against GEE raster assets for: `lst_mean` (also `lst_std`, `valid_frac`), `ndvi_mean`, `ndbi_mean`, `mndwi_mean`, and categorical LULC fractions/majority. Export only the cell-year summary table, not raster pixels.
+3. Static features (once): `elev_mean`, `slope_mean`, `pop_density` (WorldPop sum per cell ÷ cell area), `built_frac` (GEE LULC built-up fraction; already computed with the LULC fractions), `road_density` (m of road per km²), `dist_water_m` and `dist_park_m` from the cell centroid to the nearest feature (`geopandas.sjoin_nearest` in UTM).
+4. Drop cells with `valid_frac < lst.min_valid_fraction_cell`. Write the compact cell-year table to `results/tables/grid_features_long.csv` and join attributes to `data/processed/vectors/grid_500m.gpkg` (layer `grid`, wide format with `_YYYY` suffixes).
 5. Log `grid.n_cells`, `grid.n_dropped`.
 Test: `tests/test_grid_features.py` asserts no duplicate `cell_id`, class fractions sum to 1 (±0.01) per cell-year, `lst_mean` in plausible range.
 
@@ -907,7 +910,7 @@ Document two caveats in `results/tables/phase4_notes.md`: (a) Gi* is *relative t
 
 **T-4.3 Driver model (C).** `scripts/42_drivers_rf_shap.py` + `drivers.py`:
 - Response: `lst_mean_{response_year}` (2025; optionally repeat for 2015 to check stability).
-- Predictors: `ndvi_mean, ndbi_mean, mndwi_mean, pct_built, pct_tree, pct_water, elev_mean, slope_mean, bldg_frac, road_density, dist_water_m, dist_park_m, pop_density`.
+- Predictors: `ndvi_mean, ndbi_mean, mndwi_mean, pct_built, pct_tree, pct_water, elev_mean, slope_mean, road_density, dist_water_m, dist_park_m, pop_density`. `pct_built` comes from GEE LULC class fractions; do not add an OSM building-footprint feature.
 - **VIF** with `statsmodels.stats.outliers_influence.variance_inflation_factor`; iteratively drop the highest VIF above `drivers.vif_threshold` **for the OLS model only**; the RF can keep correlated predictors but SHAP interpretations must note collinearity. Save `results/tables/vif.csv`.
 - **OLS baseline** with the VIF-reduced set; report adjusted R² and spatial-CV R².
 - **Random Forest** (`RandomForestRegressor(n_estimators=300, random_state=seed, n_jobs=-1)`) evaluated with `GroupKFold(n_splits=5)` where groups are 5 km blocks (spatial block CV). Report mean R² and RMSE (°C) → `rf.cv_r2`, `rf.cv_rmse_c`, `ols.cv_r2`.
@@ -952,7 +955,7 @@ Random K-fold overstates accuracy for spatial data. Collinearity makes OLS coeff
 ### Track 5A: PostGIS (owner C)
 
 **T-5.1 Schema (C).** `sql/schema.sql` implements the ER diagram in `project_idea.md` section 4.3, with one deliberate improvement: every spatial table stores **two geometries**, `geom` (EPSG:4326, for web) and `geom_utm` (EPSG:32643, for metric distance queries). Reason: `ST_DWithin(geom::geography, …)` cannot use a plain GiST index on `geom`, whereas `ST_DWithin(geom_utm, pt_utm, 1000)` can.
-Tables: `wards`, `grid_cells (cell_id, ward_id, geom, geom_utm, centroid, centroid_utm)`, `cell_year_stats (cell_id, year, mean_lst_c, mean_ndvi, lulc_majority, gi_z, gi_p, hotspot_class)`, `ward_year_stats (ward_id, year, built_pct, veg_pct, water_pct, mean_lst_c, hotspot_pct, hvi)`, `osm_parks`, `osm_water`, `osm_buildings`, `osm_roads`.
+Tables: `wards`, `grid_cells (cell_id, ward_id, geom, geom_utm, centroid, centroid_utm)`, `cell_year_stats (cell_id, year, mean_lst_c, mean_ndvi, lulc_majority, gi_z, gi_p, hotspot_class)`, `ward_year_stats (ward_id, year, built_pct, veg_pct, water_pct, mean_lst_c, hotspot_pct, hvi)`, `osm_parks`, `osm_water`, `osm_roads`.
 
 **T-5.2 Load data (C).** `scripts/50_load_postgis.py` + `src/heatscape/db.py`: read credentials from `.env`; `GeoDataFrame.to_postgis(..., if_exists="replace")`; then add primary keys and foreign keys via SQL; create **no spatial indexes yet** (they are created in T-5.3 so the benchmark has a before state); run `VACUUM ANALYZE`. Document the commands in `sql/load_data.md`.
 
@@ -964,8 +967,8 @@ Tables: `wards`, `grid_cells (cell_id, ward_id, geom, geom_utm, centroid, centro
    - **Q1** (from project_idea 6.10): top-10 wards by share of `hot99` cells in 2025 (join `wards` and `grid_cells` with `ST_Contains(w.geom_utm, g.centroid_utm)`).
    - **Q2:** hotspot cells with no park within 1 km (`NOT EXISTS … ST_DWithin(g.centroid_utm, p.geom_utm, 1000)`), the **greening-priority list**.
    - **Q3:** nearest park to a point via KNN (`ORDER BY geom_utm <-> point LIMIT 1`).
-   - **Q4 (the real benchmark):** count `osm_buildings` within 500 m of each chronic-hotspot centroid.
-5. Honest-scale rule: the grid has only a few thousand cells, so index gains on Q1/Q2 will be small. Q4 on the buildings table (hundreds of thousands of rows) is the meaningful demonstration. If buildings < 100k rows, add a clearly labelled **synthetic** table of 1M random points via `generate_series` and say so in the report.
+   - **Q4:** aggregate built-up cell counts/fractions within 500 m of each chronic-hotspot centroid, using the classified LULC-derived cell table.
+5. Honest-scale rule: the real project tables have only thousands of cells/wards and tens or hundreds of thousands of roads at most, so report the observed index effects without promising a large speedup. If a large-table demonstration is needed, add a clearly labelled **synthetic** table of 1M points via `generate_series` and say so in the report.
 
 **T-5.4 Export for dashboard (C).** Export `ward_year_stats`, hotspot summary and `greening_priority.csv` (Q2 output) for the dashboard and the release.
 
@@ -1246,7 +1249,7 @@ Expands section 11 of `project_idea.md`. A **trigger** is a measurable condition
 | R-05 | LULC OA < 0.85 after 3 iterations | High (built-up vs barren) | `lulc.oa.{y}` < 0.85 after iteration 3 | Merge Cropland+Barren → "Non-built open" (4 classes); add texture/second-season composite; accept ≥0.80 with written justification | `lulc.classes`, remap table C.2 |
 | R-06 | Labelling effort too high | Med | < 60 pts/class/year by Day 08 | Reduce to 4 classes; reuse stable points across years; share more evenly; auto-label 2015 from Dynamic World 2016 (training only, manual validation) | `lulc.min_points_per_class` |
 | R-07 | Ward boundaries unavailable/outdated | Med | No usable polygon file by Day 04 | Use 1 km fishnet as the decision unit; call it "grid-cell vulnerability" | `hvi.unit`, `wards.gpkg` |
-| R-08 | OSM building footprints too sparse | Med | building fraction < 2 % in the dense core | Drop `bldg_frac` or substitute built fraction; note limitation; consider Microsoft/Google open building footprints if reachable | `drivers` feature list |
+| R-08 | OSM building query exceeds laptop memory | High | OOM during full-area Overpass building request | Do not fetch OSM building polygons; derive built-up fraction from GEE LULC assets | `scripts/02_fetch_vectors.py`, `drivers` feature list |
 | R-09 | PostGIS install trouble | Low-Med | `docker compose up` fails on Day 17 | Use GeoPackage + SpatiaLite (R-tree index) or SQLite; keep the index experiment | `db.py`, `sql/` |
 | R-10 | Moran's I not significant / weights errors | Low | p ≥ 0.05 or many islands | Check CRS, cell filtering, switch to distance-band/KNN weights (k=8) | `spatial_stats.py` |
 | R-11 | RF no better than OLS (spatial CV) | Med | `rf.cv_r2` ≤ `ols.cv_r2` | Report honestly; use the simpler model for the scenario ΔLST; discuss spatial non-stationarity | `drivers`, `scenario` |
@@ -1380,7 +1383,7 @@ Demo hygiene: open every tab beforehand, pre-click the App once to warm GEE, kee
 ## I.1 Master checklist (tick in `PROGRESS.md`; the repo is complete when all are ticked)
 
 **Phase 0:** [ ] accounts · [ ] repo scaffold · [ ] config.yaml · [ ] GEE smoke test · [ ] PostGIS smoke test · [ ] proposal submitted · [ ] `phase-0-done`
-**Phase 1:** [ ] wards + AOI · [ ] grid spec · [ ] gee_utils · [ ] 4 composites + LST exported · [ ] visual QA · [ ] OSM layers · [ ] DEM/slope/WorldPop/MODIS · [ ] alignment test · [ ] `phase-1-done`
+**Phase 1:** [x] wards + AOI · [x] grid spec · [x] gee_utils · [x] 4 composites + LST exported · [x] visual QA · [x] OSM roads/parks/water (building polygons omitted for laptop memory; use GEE built-up class) · [x] DEM/slope/WorldPop/MODIS · [x] alignment test · [ ] `phase-1-done` tag
 **Phase 2:** [ ] point protocol · [ ] points digitised (4 epochs) · [ ] block split · [ ] 2025 auto-labels · [ ] 4 RF classifications · [ ] accuracy tables (OA ≥ 0.85 or justified) · [ ] transitions + change maps · [ ] `phase-2-done`
 **Phase 3:** [ ] LST summary · [ ] SUHI · [ ] UTFVI · [ ] LST by class · [ ] correlations · [ ] MODIS check · [ ] notes · [ ] `phase-3-done`
 **Phase 4:** [ ] 500 m grid features · [ ] Moran + Gi* · [ ] chronic hotspots · [ ] VIF/OLS/RF spatial CV · [ ] SHAP · [ ] HVI + sensitivity · [ ] top-10 table · [ ] `phase-4-done`
@@ -1397,7 +1400,7 @@ Demo hygiene: open every tab beforehand, pre-click the App once to warm GEE, kee
 ## I.3 `HUMAN_TODO.md` line format
 
 ```
-[ ] T-1.4  Download composite_*.tif and lst_*.tif from Drive/heatscape into data/processed/rasters/ ; add rows to data/MANIFEST.md   (owner: A)
+[ ] T-1.4  Wait for composite/LST Earth Engine asset tasks; verify them with scripts/04_verify_gee_grid.py (Drive copies optional)   (owner: A)
 [ ] T-2.2  Digitise 100 pts/class for 1995 in sector NE → data/training_points/points_1995_NE.csv   (owner: C)
 [ ] T-5.9  Publish the Earth Engine App; paste public URL in README.md   (owner: D)
 [x] T-6.4  Upload release/ to Zenodo; paste DOI in README.md and CITATION.cff   (owner: D)
@@ -1442,7 +1445,6 @@ CREATE TABLE ward_year_stats (
 );
 CREATE TABLE osm_parks     (osm_id bigint PRIMARY KEY, name text, geom geometry(Geometry,4326), geom_utm geometry(Geometry,32643));
 CREATE TABLE osm_water     (osm_id bigint PRIMARY KEY, name text, geom geometry(Geometry,4326), geom_utm geometry(Geometry,32643));
-CREATE TABLE osm_buildings (osm_id bigint PRIMARY KEY, geom geometry(Geometry,4326), geom_utm geometry(Geometry,32643));
 CREATE TABLE osm_roads     (osm_id bigint PRIMARY KEY, highway text, geom geometry(LineString,4326), geom_utm geometry(LineString,32643));
 ```
 (The GiST indexes are deliberately in `sql/indexes.sql`, applied *after* the first benchmark run.)

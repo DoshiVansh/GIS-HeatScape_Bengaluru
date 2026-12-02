@@ -21,7 +21,7 @@ phase0:
 check:
 	@case "$(PHASE)" in \
 	 0) $(PY) -m pytest -q tests/test_metrics_keys.py -k phase0 ;; \
-	 1) $(PY) -m pytest -q tests/test_grid_alignment.py ;; \
+	 1) $(PY) -m pytest -q tests/test_grid_alignment.py && $(PY) scripts/04_verify_gee_grid.py ;; \
 	 2) $(PY) -m pytest -q tests/test_grid_alignment.py tests/test_lulc_outputs.py ;; \
 	 3) $(PY) -m pytest -q tests/test_lst_outputs.py ;; \
 	 4) $(PY) -m pytest -q tests/test_grid_features.py tests/test_hotspots.py tests/test_hvi.py ;; \
@@ -31,7 +31,7 @@ check:
 	esac
 
 phase1:
-	$(PY) scripts/00_make_grid_spec.py && $(PY) scripts/01_export_composites.py && $(PY) scripts/02_fetch_vectors.py && $(PY) scripts/03_export_ancillary.py
+	$(PY) scripts/02_fetch_vectors.py --wards-only && $(PY) scripts/00_make_grid_spec.py && $(PY) scripts/01_export_composites.py && $(PY) scripts/03_export_ancillary.py && $(PY) scripts/02_fetch_vectors.py --osm-only
 
 phase2:
 	$(PY) scripts/10_split_points.py && $(PY) scripts/20_classify_lulc.py && $(PY) scripts/21_accuracy.py && $(PY) scripts/22_change_detection.py
