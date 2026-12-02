@@ -1,0 +1,32 @@
+name: heatscape
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pyyaml
+  - python-dotenv
+  - numpy
+  - pandas
+  - geopandas
+  - shapely
+  - pyproj
+  - rasterio
+  - rasterstats
+  - scikit-learn
+  - statsmodels
+  - shap
+  - libpysal
+  - esda
+  - mgwr
+  - osmnx
+  - matplotlib
+  - pytest
+  - ruff
+  - sqlalchemy
+  - psycopg2
+  - geoalchemy2
+  - earthengine-api
+  - geemap
+  - streamlit
+  - streamlit-folium

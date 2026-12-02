@@ -1,0 +1,1 @@
+-- Spatial analysis queries are implemented in Phase 5.

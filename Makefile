@@ -1,0 +1,49 @@
+PY ?= python
+PHASE ?=
+
+.PHONY: setup lint db-up db-down check phase0 phase1 phase2 phase3 phase4 phase5 phase6
+
+setup:
+	$(PY) -m pip install -e . --no-deps
+
+lint:
+	ruff check src scripts tests
+
+db-up:
+	docker compose up -d db
+
+db-down:
+	docker compose down
+
+phase0:
+	$(MAKE) check PHASE=0
+
+check:
+	@case "$(PHASE)" in \
+	 0) $(PY) -m pytest -q tests/test_metrics_keys.py -k phase0 ;; \
+	 1) $(PY) -m pytest -q tests/test_grid_alignment.py ;; \
+	 2) $(PY) -m pytest -q tests/test_grid_alignment.py tests/test_lulc_outputs.py ;; \
+	 3) $(PY) -m pytest -q tests/test_lst_outputs.py ;; \
+	 4) $(PY) -m pytest -q tests/test_grid_features.py tests/test_hotspots.py tests/test_hvi.py ;; \
+	 5) $(PY) -m pytest -q tests/test_scenario.py ;; \
+	 6) $(PY) -m pytest -q ;; \
+	 *) $(PY) -m pytest -q ;; \
+	esac
+
+phase1:
+	$(PY) scripts/00_make_grid_spec.py && $(PY) scripts/01_export_composites.py && $(PY) scripts/02_fetch_vectors.py && $(PY) scripts/03_export_ancillary.py
+
+phase2:
+	$(PY) scripts/10_split_points.py && $(PY) scripts/20_classify_lulc.py && $(PY) scripts/21_accuracy.py && $(PY) scripts/22_change_detection.py
+
+phase3:
+	$(PY) scripts/30_lst_uhi.py && $(PY) scripts/31_class_lst_corr.py && $(PY) scripts/32_modis_check.py
+
+phase4:
+	$(PY) scripts/40_build_grid_features.py && $(PY) scripts/41_hotspots.py && $(PY) scripts/42_drivers_rf_shap.py && $(PY) scripts/43_hvi.py
+
+phase5:
+	$(PY) scripts/50_load_postgis.py && $(PY) scripts/51_index_benchmark.py && $(PY) scripts/52_scenario_2035.py
+
+phase6:
+	$(PY) scripts/60_make_figures.py && $(PY) scripts/61_build_release.py

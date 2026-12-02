@@ -1,0 +1,1 @@
+-- Spatial indexes are implemented in Phase 5.
