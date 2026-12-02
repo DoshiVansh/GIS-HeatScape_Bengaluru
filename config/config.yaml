@@ -1,0 +1,97 @@
+project: heatscape
+city: Bengaluru
+seed: 42
+
+crs:
+  storage: EPSG:4326
+  analysis: EPSG:32643
+pixel_size_m: 30
+
+aoi:
+  wards_path: data/processed/vectors/wards.gpkg
+  buffer_km: 8
+
+season:
+  months: [1, 4]
+
+epochs:
+  1995:
+    years: [1994, 1996]
+    kind: L57
+    collections: [LANDSAT/LT05/C02/T1_L2]
+  2005:
+    years: [2004, 2006]
+    kind: L57
+    collections: [LANDSAT/LT05/C02/T1_L2]
+  2015:
+    years: [2014, 2016]
+    kind: L89
+    collections: [LANDSAT/LC08/C02/T1_L2]
+  2025:
+    years: [2024, 2026]
+    kind: L89
+    collections: [LANDSAT/LC08/C02/T1_L2, LANDSAT/LC09/C02/T1_L2]
+
+lulc:
+  classes:
+    1: built
+    2: tree
+    3: crop_grass_shrub
+    4: water
+    5: barren
+  rf_trees: 150
+  bands: [blue, green, red, nir, swir1, swir2, ndvi, ndbi, mndwi]
+  min_points_per_class: 60
+  target_points_per_class: 100
+  block_size_m: 5000
+  train_fraction: 0.7
+  target_oa: 0.85
+  smooth_majority_kernel_px: 1
+
+lst:
+  scale_gain: 0.00341802
+  scale_offset: 149.0
+  min_valid_fraction_cell: 0.5
+  reference:
+    exclude_classes: [1, 4]
+    elevation_tolerance_m: 100
+
+grid:
+  cell_size_m: 500
+  fallback_cell_size_m: 1000
+
+hotspots:
+  confidence_levels: {hot99: 2.576, hot95: 1.960, hot90: 1.645}
+  permutations: 999
+  chronic_min_epochs: 4
+
+drivers:
+  response_year: 2025
+  rf_trees: 300
+  cv_folds: 5
+  shap_sample: 2000
+  vif_threshold: 10
+
+hvi:
+  weights_baseline: [1, 1, 1]
+  weights_sensitivity:
+    exposure_heavy: [2, 1, 1]
+    sensitivity_heavy: [1, 2, 1]
+    capacity_heavy: [1, 1, 2]
+
+scenario:
+  backtest: {from: 2005, to: 2015, predict: 2025}
+  future_year: 2035
+  green_conversion_fractions: [0.0, 0.05, 0.10, 0.20]
+
+db:
+  host: localhost
+  port: 5432
+  name: heatscape
+  user: heatscape
+  password_env: PG_PASSWORD
+
+gee:
+  project_env: GEE_PROJECT
+  drive_folder: heatscape
+  asset_root: heatscape

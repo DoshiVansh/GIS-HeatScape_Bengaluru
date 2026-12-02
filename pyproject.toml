@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heatscape-bengaluru"
+version = "0.1.0"
+description = "Reproducible Bengaluru land-cover and surface heat analysis"
+requires-python = ">=3.10"
+dependencies = ["pyyaml"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
