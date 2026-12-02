@@ -41,3 +41,6 @@ pgdata/
 *.egg-info/
 
 *.egg-info/
+
+# Generated Python package metadata
+*.egg-info/
