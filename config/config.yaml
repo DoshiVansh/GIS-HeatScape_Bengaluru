@@ -55,7 +55,15 @@ lulc:
   rf_trees: 150
   bands: [blue, green, red, nir, swir1, swir2, ndvi, ndbi, mndwi]
   min_points_per_class: 60
+  min_validation_points_per_class: 20
   target_points_per_class: 100
+  auto_points_per_class: 300
+  proxy_thresholds:
+    water_mndwi_min: 0.15
+    water_ndvi_max: 0.25
+    ghsl_built_surface_min_m2: 5000
+    tree_ndvi_min: 0.55
+    vegetation_ndvi_min: 0.22
   block_size_m: 5000
   train_fraction: 0.7
   target_oa: 0.85

@@ -747,7 +747,7 @@ Do not mix different seasons across epochs. Landsat 7 SLC-off stripes if you add
 
 | Epoch | Training labels | Validation labels |
 |---|---|---|
-| 1995, 2005, 2015 | **Manual** points (≥100/class target, ≥60 minimum) | **Manual**, spatially separated from training (block split) |
+| 1995, 2005, 2015 | **Manual** points (≥100/class target; minimum 80 to retain 60 training + 20 validation) | **Manual**, spatially separated from training (block split) |
 | 2025 | Auto-sampled from **stable pixels** where WorldCover 2021 (remapped) equals Dynamic World mode 2024-26 (remapped); ~300 pts/class | **Manual** only (≥50/class) so validation is independent of WorldCover (avoids circular accuracy) |
 
 Efficiency rule: points for classes that are stable over decades (lakes, Cubbon Park / Lalbagh tree cover, old city core built-up) can be digitised once and **re-verified per year** (set `verified_years` column) instead of redigitised.
@@ -774,7 +774,7 @@ def split_by_block(df, train_frac, seed):
 ```
 Check class balance of both splits; if any class has < 20 validation points, reshuffle with the next seed and note it. For 2025: training points come from the auto-sample, validation = manual file. Write `data/training_points/points_{year}_split.csv`. Log `n_train.{year}`, `n_val.{year}` per class.
 
-**T-2.4 Auto-labels for 2025 (A).** In `scripts/20_classify_lulc.py` (helper in `labels.py`): build WorldCover 2021 (`ESA/WorldCover/v200`, band `Map`) remapped via C.2; Dynamic World `label` mode over 2024-01-01 to 2026-04-30, remapped; `agree = wc.eq(dw)`; apply a 3×3 erosion on built-up, tree and water classes to avoid edges; `stratifiedSample(numPoints=300, classBand="cls", scale=30, seed=42, geometries=True)` on `cls.updateMask(agree)`. Export the sampled points as CSV for reproducibility (`points_2025_train_auto.csv`).
+**T-2.4 Auto-labels for 2025 (A).** Run `make phase2-prepare` or `scripts/20_classify_lulc.py --prepare-2025-auto`: build WorldCover 2021 (`ESA/WorldCover/v200`, band `Map`) and Dynamic World `label` mode over 2024-01-01 to 2026-04-30, remap via C.2, retain agreeing classes and erode 3×3 interiors for built-up/tree/water. `stratifiedSample` at 30 m, seed 42, up to 300 points/class, geometries enabled. Retrieve only the compact sample table to save `data/training_points/points_2025_train_auto.csv` reproducibly.
 
 **T-2.5 Train and classify per epoch (A).** `scripts/20_classify_lulc.py`:
 1. Load composite from GEE (same code as Phase 1) and select `lulc.bands` from config (**no `lst`**).
@@ -796,7 +796,7 @@ def transition_matrix(a, b, n_classes=5, nodata=0):
     cnt = np.bincount(idx, minlength=n_classes**2).reshape(n_classes, n_classes)
     return cnt   # rows=from, cols=to
 ```
-For pairs (1995→2005, 2005→2015, 2015→2025, 1995→2025) calculate transition histograms against the GEE assets and save `transition_{a}_{b}.csv` in **km²** (`count*900/1e6`). Also save `area_by_class.csv` (class × year, km² and %), annual rate of change, `built_gain_km2` and a "what became built-up" breakdown (share from tree, crop/grass, barren, water). Save raster change maps as GEE assets `change_{a}_{b}` (code = from*10+to) on the same grid. Log `area_km2.{class}.{year}`, `change.built_gain_km2.1995_2025`, `change.veg_to_built_km2.1995_2025`, `change.top3_transitions`.
+For pairs (1995→2005, 2005→2015, 2015→2025, 1995→2025) calculate transition histograms against the GEE assets and save `transition_{a}_{b}.csv` in **km²** (`count*900/1e6`). Also save `area_by_class.csv` (class × year, km² and %), annual rate of change, net `built_gain_km2` and a gross "what became built-up" breakdown (share from tree, crop/grass, barren, water). Save raster change maps as GEE assets `change_{a}_{b}` (code = from*10+to) on the same grid. Log `area_km2.{class}.{year}`, `change.built_gain_km2.1995_2025`, `change.veg_to_built_km2.1995_2025`, `change.top3_transitions`.
 Sanity: sum of all class areas per year equals analysis AOI valid area (±0.1%).
 
 ### Outputs
@@ -810,6 +810,9 @@ Sanity: sum of all class areas per year equals analysis AOI valid area (±0.1%).
 
 ### Pitfalls
 Using `lst` as a classifier input leaks the later analysis. Validating on pixels next to training pixels inflates OA. Don't compare maps from different seasons. Don't forget majority-filter settings must be identical for every year.
+
+### Submission deadline fallback (owner-approved deviation)
+If manual labeling cannot be completed, run `make phase2-auto-fallback`. This assigns built-up from JRC GHSL built-surface history and uses fixed NDVI/MNDWI rules for other classes, then exports `lulc_{year}` assets on the shared grid. GHSL is native 100 m; the other classes are exploratory index-rule proxies. These are not Random Forest outputs, do not have independent reference labels, and cannot satisfy the OA ≥ 0.85 gate. After exports finish, `python scripts/22_change_detection.py` can create provisional area and transition summaries. State the method and limitation in the submission; do not describe these tables as accuracy-validated results. Return to the manual-label/RF workflow when time permits.
 
 **Git milestone:** tag `phase-2-done`.
 
@@ -841,7 +844,7 @@ def suhi(lst, lulc, dem, cfg, core_mask, ring_mask):
 def utfvi(lst_c):
     ts = lst_c + 273.15
     tm = np.nanmean(ts)
-    return (ts - tm) / ts
+    return (ts - tm) / tm
 LEVELS = [(-np.inf, 0, "none"), (0, .005, "weak"), (.005, .010, "middle"),
           (.010, .015, "strong"), (.015, .020, "stronger"), (.020, np.inf, "strongest")]
 ```

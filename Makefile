@@ -1,7 +1,7 @@
 PY ?= python
 PHASE ?=
 
-.PHONY: setup lint db-up db-down check phase0 phase1 phase2 phase3 phase4 phase5 phase6
+.PHONY: setup lint db-up db-down check phase0 phase1 phase2-prepare phase2 phase2-evaluate phase2-auto-fallback phase3 phase3-lst phase3-landcover phase4 phase5 phase6
 
 setup:
 	$(PY) -m pip install -e . --no-deps
@@ -33,11 +33,26 @@ check:
 phase1:
 	$(PY) scripts/02_fetch_vectors.py --wards-only && $(PY) scripts/00_make_grid_spec.py && $(PY) scripts/01_export_composites.py && $(PY) scripts/03_export_ancillary.py && $(PY) scripts/02_fetch_vectors.py --osm-only
 
+phase2-prepare:
+	$(PY) scripts/20_classify_lulc.py --prepare-2025-auto
+
 phase2:
-	$(PY) scripts/10_split_points.py && $(PY) scripts/20_classify_lulc.py && $(PY) scripts/21_accuracy.py && $(PY) scripts/22_change_detection.py
+	$(PY) scripts/10_split_points.py && $(PY) scripts/20_classify_lulc.py
+
+phase2-evaluate:
+	$(PY) scripts/21_accuracy.py && $(PY) scripts/22_change_detection.py
+
+phase2-auto-fallback:
+	$(PY) scripts/20_lulc_rule_fallback.py
 
 phase3:
 	$(PY) scripts/30_lst_uhi.py && $(PY) scripts/31_class_lst_corr.py && $(PY) scripts/32_modis_check.py
+
+phase3-lst:
+	$(PY) scripts/30_lst_uhi.py --lst-only && $(PY) scripts/32_modis_check.py
+
+phase3-landcover:
+	$(PY) scripts/30_lst_uhi.py && $(PY) scripts/31_class_lst_corr.py
 
 phase4:
 	$(PY) scripts/40_build_grid_features.py && $(PY) scripts/41_hotspots.py && $(PY) scripts/42_drivers_rf_shap.py && $(PY) scripts/43_hvi.py

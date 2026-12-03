@@ -1,0 +1,4 @@
+year,pearson_r,bias_landsat_minus_modis_c,rmse_c,n_cells,status
+2005,0.6390649248139025,2.2652246468607626,2.838714746083584,1830,"computed; different sensors, resolutions, and overpass times"
+2015,0.7731216842611098,3.6836811488522687,3.8674899747575835,1830,"computed; different sensors, resolutions, and overpass times"
+2025,0.7011225933009023,6.64171563229294,6.737084269789956,1830,"computed; different sensors, resolutions, and overpass times"

@@ -1,6 +1,7 @@
 earthengine-api
 geemap
 numpy
+scipy
 pandas
 geopandas
 shapely

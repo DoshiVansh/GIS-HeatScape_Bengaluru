@@ -138,5 +138,581 @@
   "osm.count.water": {
     "value": 6148,
     "note": "OpenStreetMap feature count"
+  },
+  "n_auto_train.2025.1": {
+    "value": 300,
+    "note": "Stable WorldCover/Dynamic World points"
+  },
+  "n_auto_train.2025.2": {
+    "value": 300,
+    "note": "Stable WorldCover/Dynamic World points"
+  },
+  "n_auto_train.2025.3": {
+    "value": 300,
+    "note": "Stable WorldCover/Dynamic World points"
+  },
+  "n_auto_train.2025.4": {
+    "value": 300,
+    "note": "Stable WorldCover/Dynamic World points"
+  },
+  "n_auto_train.2025.5": {
+    "value": 300,
+    "note": "Stable WorldCover/Dynamic World points"
+  },
+  "lulc.valid_area_km2.1995": {
+    "value": 1844.9622,
+    "note": "Area with valid class code 1..5"
+  },
+  "area_km2.1.1995": {
+    "value": 68.4324,
+    "note": "built"
+  },
+  "area_km2.2.1995": {
+    "value": 35.1108,
+    "note": "tree"
+  },
+  "area_km2.3.1995": {
+    "value": 1551.7115999999999,
+    "note": "crop_grass_shrub"
+  },
+  "area_km2.4.1995": {
+    "value": 16.0425,
+    "note": "water"
+  },
+  "area_km2.5.1995": {
+    "value": 173.6649,
+    "note": "barren"
+  },
+  "lulc.valid_area_km2.2005": {
+    "value": 1844.9757,
+    "note": "Area with valid class code 1..5"
+  },
+  "area_km2.1.2005": {
+    "value": 103.5756,
+    "note": "built"
+  },
+  "area_km2.2.2005": {
+    "value": 15.7257,
+    "note": "tree"
+  },
+  "area_km2.3.2005": {
+    "value": 1264.7709,
+    "note": "crop_grass_shrub"
+  },
+  "area_km2.4.2005": {
+    "value": 11.1303,
+    "note": "water"
+  },
+  "area_km2.5.2005": {
+    "value": 449.7732,
+    "note": "barren"
+  },
+  "lulc.valid_area_km2.2015": {
+    "value": 1844.9775,
+    "note": "Area with valid class code 1..5"
+  },
+  "area_km2.1.2015": {
+    "value": 151.31969999999998,
+    "note": "built"
+  },
+  "area_km2.2.2015": {
+    "value": 80.4834,
+    "note": "tree"
+  },
+  "area_km2.3.2015": {
+    "value": 1441.062,
+    "note": "crop_grass_shrub"
+  },
+  "area_km2.4.2015": {
+    "value": 9.2781,
+    "note": "water"
+  },
+  "area_km2.5.2015": {
+    "value": 162.83429999999998,
+    "note": "barren"
+  },
+  "lulc.valid_area_km2.2025": {
+    "value": 1844.9766,
+    "note": "Area with valid class code 1..5"
+  },
+  "area_km2.1.2025": {
+    "value": 161.838,
+    "note": "built"
+  },
+  "area_km2.2.2025": {
+    "value": 95.4324,
+    "note": "tree"
+  },
+  "area_km2.3.2025": {
+    "value": 1377.1359,
+    "note": "crop_grass_shrub"
+  },
+  "area_km2.4.2025": {
+    "value": 16.974899999999998,
+    "note": "water"
+  },
+  "area_km2.5.2025": {
+    "value": 193.59539999999998,
+    "note": "barren"
+  },
+  "change.top3_transitions.1995_2005": {
+    "value": [
+      {
+        "from": "crop_grass_shrub",
+        "to": "crop_grass_shrub",
+        "area_km2": 1183.3641
+      },
+      {
+        "from": "crop_grass_shrub",
+        "to": "barren",
+        "area_km2": 330.8643
+      },
+      {
+        "from": "barren",
+        "to": "barren",
+        "area_km2": 112.5873
+      }
+    ],
+    "note": "Top transitions by area"
+  },
+  "change.top3_transitions.2005_2015": {
+    "value": [
+      {
+        "from": "crop_grass_shrub",
+        "to": "crop_grass_shrub",
+        "area_km2": 1131.0975
+      },
+      {
+        "from": "barren",
+        "to": "crop_grass_shrub",
+        "area_km2": 301.5234
+      },
+      {
+        "from": "barren",
+        "to": "barren",
+        "area_km2": 110.9952
+      }
+    ],
+    "note": "Top transitions by area"
+  },
+  "change.top3_transitions.2015_2025": {
+    "value": [
+      {
+        "from": "crop_grass_shrub",
+        "to": "crop_grass_shrub",
+        "area_km2": 1266.5871
+      },
+      {
+        "from": "built",
+        "to": "built",
+        "area_km2": 145.1799
+      },
+      {
+        "from": "crop_grass_shrub",
+        "to": "barren",
+        "area_km2": 106.1343
+      }
+    ],
+    "note": "Top transitions by area"
+  },
+  "change.top3_transitions.1995_2025": {
+    "value": [
+      {
+        "from": "crop_grass_shrub",
+        "to": "crop_grass_shrub",
+        "area_km2": 1231.9280999999999
+      },
+      {
+        "from": "crop_grass_shrub",
+        "to": "barren",
+        "area_km2": 156.9195
+      },
+      {
+        "from": "barren",
+        "to": "crop_grass_shrub",
+        "area_km2": 118.9089
+      }
+    ],
+    "note": "Top transitions by area"
+  },
+  "change.to_built_from_tree_km2.1995_2025": {
+    "value": 1.3256999999999999,
+    "note": "Gross area transitioning into built-up"
+  },
+  "change.to_built_from_crop_grass_shrub_km2.1995_2025": {
+    "value": 79.48349999999999,
+    "note": "Gross area transitioning into built-up"
+  },
+  "change.to_built_from_water_km2.1995_2025": {
+    "value": 0.0189,
+    "note": "Gross area transitioning into built-up"
+  },
+  "change.to_built_from_barren_km2.1995_2025": {
+    "value": 14.518799999999999,
+    "note": "Gross area transitioning into built-up"
+  },
+  "change.built_gain_km2.1995_2025": {
+    "value": 93.40559999999999,
+    "note": "Net built-up area change across the period"
+  },
+  "change.veg_to_built_km2.1995_2025": {
+    "value": 80.80919999999999,
+    "note": "Gross tree and crop/grass/shrub area transitioning to built-up"
+  },
+  "lst.mean_c.1995": {
+    "value": 32.812374744822684,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "lst.std_c.1995": {
+    "value": 2.652913526307454,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "lst.p5_c.1995": {
+    "value": 28.31461349860398,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "lst.p95_c.1995": {
+    "value": 36.93671210145316,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "suhi.1995": {
+    "value": -2.002881027571487,
+    "note": "LULC mask is provisional; analysis AOI ring may be urbanizing"
+  },
+  "utfvi.area_km2.1995.0": {
+    "value": 890.766,
+    "note": "none"
+  },
+  "utfvi.area_km2.1995.1": {
+    "value": 423.6327,
+    "note": "weak"
+  },
+  "utfvi.area_km2.1995.2": {
+    "value": 319.8429,
+    "note": "middle"
+  },
+  "utfvi.area_km2.1995.3": {
+    "value": 151.5438,
+    "note": "strong"
+  },
+  "utfvi.area_km2.1995.4": {
+    "value": 46.6047,
+    "note": "stronger"
+  },
+  "utfvi.area_km2.1995.5": {
+    "value": 12.4938,
+    "note": "strongest"
+  },
+  "lst.mean_c.2005": {
+    "value": 37.03645053748925,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "lst.std_c.2005": {
+    "value": 3.0424462792758846,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "lst.p5_c.2005": {
+    "value": 31.93863474305204,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "lst.p95_c.2005": {
+    "value": 41.68678977269987,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "suhi.2005": {
+    "value": -2.0806784688146394,
+    "note": "LULC mask is provisional; analysis AOI ring may be urbanizing"
+  },
+  "utfvi.area_km2.2005.0": {
+    "value": 890.3421,
+    "note": "none"
+  },
+  "utfvi.area_km2.2005.1": {
+    "value": 373.8879,
+    "note": "weak"
+  },
+  "utfvi.area_km2.2005.2": {
+    "value": 302.7303,
+    "note": "middle"
+  },
+  "utfvi.area_km2.2005.3": {
+    "value": 182.1204,
+    "note": "strong"
+  },
+  "utfvi.area_km2.2005.4": {
+    "value": 73.8396,
+    "note": "stronger"
+  },
+  "utfvi.area_km2.2005.5": {
+    "value": 21.9771,
+    "note": "strongest"
+  },
+  "lst.mean_c.2015": {
+    "value": 38.187866585715945,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "lst.std_c.2015": {
+    "value": 2.4272207542501083,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "lst.p5_c.2015": {
+    "value": 34.06375465867971,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "lst.p95_c.2015": {
+    "value": 41.68573574656573,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "suhi.2015": {
+    "value": -1.9090231168838656,
+    "note": "LULC mask is provisional; analysis AOI ring may be urbanizing"
+  },
+  "utfvi.area_km2.2015.0": {
+    "value": 857.8278,
+    "note": "none"
+  },
+  "utfvi.area_km2.2015.1": {
+    "value": 496.3968,
+    "note": "weak"
+  },
+  "utfvi.area_km2.2015.2": {
+    "value": 344.2464,
+    "note": "middle"
+  },
+  "utfvi.area_km2.2015.3": {
+    "value": 128.322,
+    "note": "strong"
+  },
+  "utfvi.area_km2.2015.4": {
+    "value": 17.136,
+    "note": "stronger"
+  },
+  "utfvi.area_km2.2015.5": {
+    "value": 1.0475999999999999,
+    "note": "strongest"
+  },
+  "lst.mean_c.2025": {
+    "value": 37.636411258951846,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "lst.std_c.2025": {
+    "value": 2.2588101172208708,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "lst.p5_c.2025": {
+    "value": 34.06379226495584,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "lst.p95_c.2025": {
+    "value": 41.18788437955252,
+    "note": "Landsat C2 L2 composite; skin temperature"
+  },
+  "suhi.2025": {
+    "value": -0.978634788755457,
+    "note": "LULC mask is provisional; analysis AOI ring may be urbanizing"
+  },
+  "utfvi.area_km2.2025.0": {
+    "value": 916.4825999999999,
+    "note": "none"
+  },
+  "utfvi.area_km2.2025.1": {
+    "value": 504.5832,
+    "note": "weak"
+  },
+  "utfvi.area_km2.2025.2": {
+    "value": 283.284,
+    "note": "middle"
+  },
+  "utfvi.area_km2.2025.3": {
+    "value": 113.9058,
+    "note": "strong"
+  },
+  "utfvi.area_km2.2025.4": {
+    "value": 24.1749,
+    "note": "stronger"
+  },
+  "utfvi.area_km2.2025.5": {
+    "value": 2.5469999999999997,
+    "note": "strongest"
+  },
+  "lst.by_class_c.built.1995": {
+    "value": 31.15092612740192,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.tree.1995": {
+    "value": 28.27933559204784,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.crop_grass_shrub.1995": {
+    "value": 32.91418140591557,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.water.1995": {
+    "value": 25.455131108102844,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.barren.1995": {
+    "value": 34.15362435365311,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.built_minus_tree_c.1995": {
+    "value": 2.8715905353540805,
+    "note": "Uses provisional LULC classes"
+  },
+  "corr.lst_ndvi.1995": {
+    "value": -0.2847926780178807,
+    "note": "Seeded sample, n=5000"
+  },
+  "corr.lst_ndbi.1995": {
+    "value": 0.6582735513928768,
+    "note": "Seeded sample, n=5000"
+  },
+  "corr.lst_mndwi.1995": {
+    "value": -0.49984974393743653,
+    "note": "Seeded sample, n=5000"
+  },
+  "lst.by_class_c.built.2005": {
+    "value": 35.583184406066124,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.tree.2005": {
+    "value": 30.12079985228575,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.crop_grass_shrub.2005": {
+    "value": 36.83803765166129,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.water.2005": {
+    "value": 27.08349701529585,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.barren.2005": {
+    "value": 38.41718164446055,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.built_minus_tree_c.2005": {
+    "value": 5.462384553780375,
+    "note": "Uses provisional LULC classes"
+  },
+  "corr.lst_ndvi.2005": {
+    "value": -0.3105074580131682,
+    "note": "Seeded sample, n=5000"
+  },
+  "corr.lst_ndbi.2005": {
+    "value": 0.6566047664507854,
+    "note": "Seeded sample, n=5000"
+  },
+  "corr.lst_mndwi.2005": {
+    "value": -0.5046716476910311,
+    "note": "Seeded sample, n=5000"
+  },
+  "lst.by_class_c.built.2015": {
+    "value": 37.10482907763727,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.tree.2015": {
+    "value": 33.673701325314305,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.crop_grass_shrub.2015": {
+    "value": 38.575629815301546,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.water.2015": {
+    "value": 29.006619841605524,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.barren.2015": {
+    "value": 38.517019797738676,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.built_minus_tree_c.2015": {
+    "value": 3.431127752322965,
+    "note": "Uses provisional LULC classes"
+  },
+  "corr.lst_ndvi.2015": {
+    "value": -0.2616485527342436,
+    "note": "Seeded sample, n=5000"
+  },
+  "corr.lst_ndbi.2015": {
+    "value": 0.7133659570619876,
+    "note": "Seeded sample, n=5000"
+  },
+  "corr.lst_mndwi.2015": {
+    "value": -0.5264858961457982,
+    "note": "Seeded sample, n=5000"
+  },
+  "lst.by_class_c.built.2025": {
+    "value": 37.271460765509644,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.tree.2025": {
+    "value": 34.175061824699,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.crop_grass_shrub.2025": {
+    "value": 37.936020772846625,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.water.2025": {
+    "value": 29.53684860623843,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.by_class_c.barren.2025": {
+    "value": 38.22671459698138,
+    "note": "Class mask is provisional; do not interpret as independently validated"
+  },
+  "lst.built_minus_tree_c.2025": {
+    "value": 3.0963989408106443,
+    "note": "Uses provisional LULC classes"
+  },
+  "corr.lst_ndvi.2025": {
+    "value": -0.23011803144111698,
+    "note": "Seeded sample, n=5000"
+  },
+  "corr.lst_ndbi.2025": {
+    "value": 0.7209740097541191,
+    "note": "Seeded sample, n=5000"
+  },
+  "corr.lst_mndwi.2025": {
+    "value": -0.4951217441044148,
+    "note": "Seeded sample, n=5000"
+  },
+  "modis.r.2005": {
+    "value": 0.6390649248139025,
+    "note": "Native MODIS grid, paired cells n=1830"
+  },
+  "modis.bias_c.2005": {
+    "value": 2.2652246468607626,
+    "note": "Landsat minus MODIS daytime LST"
+  },
+  "modis.rmse_c.2005": {
+    "value": 2.838714746083584,
+    "note": "Landsat versus MODIS daytime LST"
+  },
+  "modis.r.2015": {
+    "value": 0.7731216842611098,
+    "note": "Native MODIS grid, paired cells n=1830"
+  },
+  "modis.bias_c.2015": {
+    "value": 3.6836811488522687,
+    "note": "Landsat minus MODIS daytime LST"
+  },
+  "modis.rmse_c.2015": {
+    "value": 3.8674899747575835,
+    "note": "Landsat versus MODIS daytime LST"
+  },
+  "modis.r.2025": {
+    "value": 0.7011225933009023,
+    "note": "Native MODIS grid, paired cells n=1830"
+  },
+  "modis.bias_c.2025": {
+    "value": 6.64171563229294,
+    "note": "Landsat minus MODIS daytime LST"
+  },
+  "modis.rmse_c.2025": {
+    "value": 6.737084269789956,
+    "note": "Landsat versus MODIS daytime LST"
   }
 }
