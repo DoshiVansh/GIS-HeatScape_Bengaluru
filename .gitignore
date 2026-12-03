@@ -23,6 +23,9 @@ data/processed/rasters/*
 data/processed/vectors/*
 !data/processed/rasters/.gitkeep
 !data/processed/vectors/.gitkeep
+!data/processed/vectors/grid_500m.gpkg
+!data/processed/vectors/chronic_hotspots.gpkg
+!data/processed/vectors/wards_hvi.gpkg
 !data/MANIFEST.md
 !data/training_points/
 !data/training_points/.gitkeep

@@ -714,5 +714,142 @@
   "modis.rmse_c.2025": {
     "value": 6.737084269789956,
     "note": "Landsat versus MODIS daytime LST"
+  },
+  "grid.n_cells": {
+    "value": 3046,
+    "note": "500 m clipped cells intersecting core AOI"
+  },
+  "grid.n_dropped": {
+    "value": 0,
+    "note": "Cell-year rows with valid_frac < 0.5"
+  },
+  "grid.cell_size_m": {
+    "value": 500,
+    "note": "EPSG:32643; clipped to core AOI"
+  },
+  "moran.I.1995": {
+    "value": 0.6693193892737856,
+    "note": "Queen weights; islands connected to 8 nearest cells"
+  },
+  "moran.p.1995": {
+    "value": 0.001,
+    "note": "Permutation p-value; 999 permutations"
+  },
+  "hotspot.count_hot95.1995": {
+    "value": 0,
+    "note": "Gi* hot95 plus hot99 cells"
+  },
+  "moran.I.2005": {
+    "value": 0.619006115852869,
+    "note": "Queen weights; islands connected to 8 nearest cells"
+  },
+  "moran.p.2005": {
+    "value": 0.001,
+    "note": "Permutation p-value; 999 permutations"
+  },
+  "hotspot.count_hot95.2005": {
+    "value": 2,
+    "note": "Gi* hot95 plus hot99 cells"
+  },
+  "moran.I.2015": {
+    "value": 0.6557391975888684,
+    "note": "Queen weights; islands connected to 8 nearest cells"
+  },
+  "moran.p.2015": {
+    "value": 0.001,
+    "note": "Permutation p-value; 999 permutations"
+  },
+  "hotspot.count_hot95.2015": {
+    "value": 6,
+    "note": "Gi* hot95 plus hot99 cells"
+  },
+  "moran.I.2025": {
+    "value": 0.53794811359973,
+    "note": "Queen weights; islands connected to 8 nearest cells"
+  },
+  "moran.p.2025": {
+    "value": 0.001,
+    "note": "Permutation p-value; 999 permutations"
+  },
+  "hotspot.count_hot95.2025": {
+    "value": 16,
+    "note": "Gi* hot95 plus hot99 cells"
+  },
+  "chronic.n_cells": {
+    "value": 0,
+    "note": "hot95+ in at least 4 epochs"
+  },
+  "chronic.area_km2": {
+    "value": 0.0,
+    "note": "Sum of clipped core cell areas"
+  },
+  "persistent.n_cells": {
+    "value": 0,
+    "note": "hot95+ in at least three epochs"
+  },
+  "ols.cv_r2": {
+    "value": 0.7664905831520903,
+    "note": "GroupKFold by 5 km blocks"
+  },
+  "ols.cv_rmse_c": {
+    "value": 0.7440587946568726,
+    "note": "Mean fold RMSE in degrees Celsius"
+  },
+  "ols.adjusted_r2": {
+    "value": 0.7836229969493514,
+    "note": "VIF-reduced predictors: ['ndbi_mean', 'mndwi_mean', 'pct_built', 'pct_tree', 'pct_water', 'elev_mean', 'slope_mean', 'road_density', 'dist_water_m', 'dist_park_m', 'pop_density']"
+  },
+  "rf.cv_r2": {
+    "value": 0.7819197066559902,
+    "note": "GroupKFold by 5 km blocks; non-water-dominated 2025 cells"
+  },
+  "rf.cv_rmse_c": {
+    "value": 0.7184473444658189,
+    "note": "Mean fold RMSE in degrees Celsius"
+  },
+  "shap.top5": {
+    "value": [
+      "ndbi_mean",
+      "ndvi_mean",
+      "pct_built",
+      "pop_density",
+      "road_density"
+    ],
+    "note": "Mean absolute TreeSHAP; associations, not causal effects"
+  },
+  "drivers.n_cells": {
+    "value": 3037,
+    "note": "Dropped 0 rows for missing inputs before water filter"
+  },
+  "hvi.rank_stability_spearman.exposure_heavy": {
+    "value": 0.9513434696626637,
+    "note": "Ward ranking vs equal-weight baseline"
+  },
+  "hvi.rank_stability_spearman.sensitivity_heavy": {
+    "value": 0.9521739130434782,
+    "note": "Ward ranking vs equal-weight baseline"
+  },
+  "hvi.rank_stability_spearman.capacity_heavy": {
+    "value": 0.9929019422391637,
+    "note": "Ward ranking vs equal-weight baseline"
+  },
+  "hvi.top10_wards": {
+    "value": [
+      71,
+      125,
+      110,
+      246,
+      331,
+      78,
+      165,
+      262,
+      334,
+      358
+    ],
+    "note": "Equal-weight baseline; higher HVI ranks first"
+  },
+  "hvi.n_wards": {
+    "value": 369,
+    "note": "All intersecting 500 m cells weighted by grid/ward overlap area"
   }
 }

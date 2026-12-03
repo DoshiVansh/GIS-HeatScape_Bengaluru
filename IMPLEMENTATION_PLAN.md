@@ -941,6 +941,8 @@ Test `tests/test_hvi.py`: HVI in [0,1], one row per ward, ranks unique, reproduc
 - `rf.cv_r2` and `ols.cv_r2` both reported using **spatial** CV; RF compared against OLS honestly (if RF is not better, say so).
 - HVI reproduces exactly when the script is re-run; top-10 table exists with reasons; sensitivity ranking stability reported.
 
+**Completion record (2026-12-03):** Gate 4 passed. The owner ran the complete Phase 4 workflow and `make check PHASE=4` passed 8 tests plus generated-output validation (12,184 cell-year rows, 3,046 grid cells, 369 wards). A repeat HVI run reproduced the ward scores/ranks and both HVI summary CSVs. Results and interpretation limits are recorded in `results/tables/phase4_notes.md` and `PROGRESS.md`. Phase 2's independent LULC accuracy gate remains incomplete; therefore Phase 4 findings that use proxy LULC remain provisional.
+
 ### Pitfalls
 Random K-fold overstates accuracy for spatial data. Collinearity makes OLS coefficients unstable. HVI weights are a modelling choice, so always show the sensitivity analysis. Cells that are mostly water may dominate the cold tail; consider masking cells with `pct_water > 0.5` in the driver model and mention it.
 

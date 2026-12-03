@@ -14,3 +14,8 @@
 - [x] T-2.5–2.7 Deadline fallback run: GHSL/index-rule LULC maps exported; provisional area/transition CSVs generated; four change-map exports queued. No accuracy assessment was run.
 - [x] Owner confirmed in Earth Engine Tasks that all latest provisional LULC and change-map exports completed. Keep outputs labeled provisional; Phase 2 Gate 2 remains unpassed because accuracy validation was skipped.
 - [x] Phase 3 run completed; owner reports visual results look good; `make check PHASE=3` passed (9 tests). Phase 2 manual validation was skipped, so SUHI and class-wise LST remain provisional.
+- [x] T-4.1 Owner reran `make phase4-grid`: 3,046 cells, 12,184 cell-year rows, 0 dropped, all valid-fraction quantiles 1.0. No duplicate cell/year rows or missing OSM/valid-fraction fields were found.
+- [x] T-4.2 Owner ran `make phase4-hotspots`: Moran/Gi* summaries and chronic-hotspot layer were written. The row-standardized Gi* self-weight warning is documented; it was non-fatal.
+- [x] T-4.3 Owner ran `make phase4-drivers`: OLS spatial-CV R²=0.766/RMSE=0.74 °C; RF spatial-CV R²=0.782/RMSE=0.72 °C; SHAP outputs and model saved.
+- [x] T-4.4 Owner ran `make phase4-hvi`; all 369 wards have HVI values and scenario ranks. Top-10 and rank-sensitivity outputs were written; see `results/tables/phase4_notes.md`.
+- [x] Gate 4: `conda run -n heatscape make check PHASE=4` passed (8 tests plus generated-output validation: 12,184 cell-year rows, 3,046 grid cells, 369 wards). HVI was rerun; ward scores/ranks and both HVI CSVs were unchanged. Phase 4 is complete; retain the separate Phase 2 proxy-LULC/accuracy caveat.
