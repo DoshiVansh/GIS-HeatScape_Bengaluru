@@ -36,3 +36,9 @@
 - [ ] T-6.5 After this branch is committed, use a fresh clone and clean Conda environment to reproduce the documented local workflows; record any missing inputs or differences.
 - [ ] T-6.6 Assign demo presenters, rehearse `reports/demo_script.md` twice with a timer, and save a backup screen recording outside Git if the file is large.
 - [ ] T-6.6 Create `demo-freeze` and `phase-6-done` tags only after the remaining gate items are actually complete.
+
+## Dashboard scenario follow-up
+
+- [x] Owner uploaded the ML scenario table; screenshot shows completed ingestion at `projects/headscape-bengaluru/assets/scenario_ml_2035_gee`.
+- [ ] Share `scenario_ml_2035_gee` with App viewers (or make it publicly readable).
+- [ ] Replace the older Code Editor source with `gee/04_dashboard_app.js`, run it, update the existing Earth Engine App, and verify both 2035 scenario map modes in an incognito window.

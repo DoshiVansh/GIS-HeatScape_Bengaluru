@@ -60,7 +60,7 @@ After UTFVI exports finish, run `gee/02_phase3_visual_qa.js` in the Earth Engine
 
 ## Phase 5 workflow
 
-Phase 5 loads the Phase 4 products and OSM vectors into PostGIS, benchmarks four spatial SQL queries before and after GiST indexes, derives a greening-priority list, and runs a coarse-cell Markov/suitability back-test plus BAU and green 2035 scenarios. See [Phase 5 methods and limits](results/tables/phase5_notes.md).
+Phase 5 loads the Phase 4 products and OSM vectors into PostGIS, benchmarks four spatial SQL queries before and after GiST indexes, derives a greening-priority list, and runs both the original coarse-cell scenario and an updated ML-based 2035 land-cover what-if. The updated scenario pools historical proxy-LULC transitions to allocate future built cells, then uses the Phase 4 2025 LST Random Forest to estimate cell-level temperature response. It is illustrative: its historical location back-test is weak (FoM 0.087) and mean LST differences are far below the model's 0.72 °C spatial-CV RMSE. See [Phase 5 methods and limits](results/tables/phase5_notes.md).
 
 **Live Earth Engine dashboard:** [HeatScape Bengaluru](https://headscape-bengaluru.projects.earthengine.app/view/heatscape-bengaluru). The public App compares LULC proxy and Landsat surface-temperature layers across 1995–2025 and displays relative ward HVI. The owner confirmed the updated layout in incognito and reports teammate approval. LULC remains unvalidated proxy data, and LST is land-surface skin temperature rather than air temperature.
 
@@ -69,11 +69,12 @@ docker compose up -d --wait db
 make phase5-db
 make phase5-index
 make phase5-scenario
+make phase5-scenario-ml
 ```
 
 The OSM `highway` query result is loaded in 5,000-feature chunks into a generic PostGIS geometry column, preserving its line, point, and polygon records. The scenario workflow uses the committed 500 m cell-year table because the 30 m LULC rasters remain in Earth Engine and are not downloaded locally. The 35 MB Phase 4 RF model is ignored by Git; if it is missing, recreate it with `make phase4-drivers` before `make phase5-scenario`.
 
-The Earth Engine App source is in `gee/04_dashboard_app.js`. Its nine required assets (`wards_hvi`, four `lulc_*` images, and four `lst_*` images) are public. The App is published at the live link above; the owner confirmed the revised sidebar, legends, map layers, and ward ranking in incognito and reports teammate approval.
+The Earth Engine App source is in `gee/04_dashboard_app.js`. Its existing assets (`wards_hvi`, four `lulc_*` images, and four `lst_*` images) are public. The owner confirmed the revised sidebar, legends, map layers, and ward ranking in incognito and reports teammate approval. The 2035 table was uploaded at `projects/headscape-bengaluru/assets/scenario_ml_2035_gee` because the upload dialog did not expose the `heatscape` subfolder. The updated source points to that asset. Share it with App viewers, then run and republish the updated source. The dashboard includes both estimated scenario temperatures and modelled ΔLST from the 2025 cell values; check the caveats because the model signal is below its error and growth-location validation is weak.
 
 ## Phase 6 results and release
 
@@ -108,7 +109,7 @@ All 15 numbered figures and supplementary Figure 11b are in [`reports/figures/`]
 - GHSL, WorldCover/Dynamic World, WorldPop, SRTM, and MODIS are catalogued in the Google Earth Engine Data Catalog; cite the collection-specific terms when reusing a source layer.
 - OpenStreetMap contributors are credited under the [ODbL](https://www.openstreetmap.org/copyright). OSM source vectors are not bundled in this release.
 - Ward boundaries are the 2025 GBA delimitation source identified in `config/config.yaml`; the same modern boundaries are applied retrospectively.
-- Negative SUHI from the current reference-ring definition is reported as anomalous and provisional. HVI is relative and unvalidated against health outcomes. The 2035 scenario is a coarse statistical association, not a physical forecast. See [phase notes](results/tables/phase3_notes.md), [Phase 4](results/tables/phase4_notes.md), and [Phase 5](results/tables/phase5_notes.md).
+- Negative SUHI from the current reference-ring definition is reported as anomalous and provisional. HVI is relative and unvalidated against health outcomes. The ML-based 2035 scenario is illustrative; its historical growth-location back-test is weak and its small LST differences are below model error. It is not a physical forecast. See [phase notes](results/tables/phase3_notes.md), [Phase 4](results/tables/phase4_notes.md), and [Phase 5](results/tables/phase5_notes.md).
 
 ### Citation and release status
 

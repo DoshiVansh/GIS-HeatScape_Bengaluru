@@ -113,3 +113,48 @@ six checks covering Markov/allocation helpers and the generated back-test,
 scenario, and database benchmark outputs. It passed on 2026-12-03. **Gate 5 is
 complete.** The independent Phase 2 LULC accuracy gate remains
 incomplete.
+
+## Updated ML-based 2035 scenario (December 2026)
+
+The follow-up `scripts/54_ml_scenario_2035.py` adds an ML-based scenario that
+uses all three observed proxy-LULC transitions (1995–2005, 2005–2015,
+2015–2025) to estimate one more decade of built-cell growth. A spatial
+Random Forest ranks candidate cells using terrain, distance to existing
+built-up, road density, distance to water, and NDVI. It allocates 98 new
+built cells in the BAU case. For the green cases, 5%, 10%, or 20% of the
+projected built cover in selected hot, low-tree candidate cells is changed
+to tree cover. Green 20% therefore means about 5.99 km² within this candidate
+area, not 20% of Bengaluru.
+
+The existing Phase 4 2025 LST Random Forest estimates the temperature
+association after changing the land-cover features. Predictions are
+anchored to observed 2025 cell LST. Other 2025 factors—including weather,
+climate, population, and urban form—are held fixed. This is a land-cover
+what-if, not a physical 2035 temperature forecast.
+
+| Scenario | Projected built area | Tree area | Green target | Mean modelled change from 2025 |
+|---|---:|---:|---:|---:|
+| BAU | 162.88 km² | 41.07 km² | — | −0.0018 °C |
+| Green 5% | 161.38 km² | 42.57 km² | 1.50 km² | −0.0068 °C |
+| Green 10% | 159.88 km² | 44.07 km² | 2.99 km² | −0.0115 °C |
+| Green 20% | 156.89 km² | 47.06 km² | 5.99 km² | −0.0231 °C |
+
+The modeled changes are much smaller than the LST model's 0.72 °C spatial-CV
+RMSE. The map's fixed diverging color stretch makes cell-level differences
+visible; color contrast is not a confidence measure. The spatial growth
+back-test trained on the first two decades and predicted 2015–2025: it
+allocated 121 new-built cells while 41 were observed, with 13 hits, 28 missed
+conversions, 108 false alarms, and Figure of Merit 0.087. Although
+the suitability model's spatial-CV AUC is about 0.88, the back-test shows that
+future conversion locations are weakly supported. Both land-cover states are
+proxy labels without independent accuracy assessment.
+
+Outputs: `results/tables/ml_scenario_2035.csv`,
+`results/tables/ml_scenario_backtest.csv`,
+`data/processed/vectors/scenario_ml_2035_grid.gpkg`, and the Shapefile ZIP
+`data/processed/vectors/scenario_ml_2035_gee.zip` for Earth Engine upload.
+Rebuild with `make phase5-scenario-ml`. The old `scenario_2035.csv` remains
+the earlier Markov scenario; the new dashboard layer uses these ML scenario
+outputs and the Earth Engine table. The owner uploaded the table to
+`projects/headscape-bengaluru/assets/scenario_ml_2035_gee` at the project
+root; the dashboard source uses that exact ID.

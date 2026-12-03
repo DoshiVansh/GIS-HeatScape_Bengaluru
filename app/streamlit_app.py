@@ -6,6 +6,7 @@ from pathlib import Path
 
 import folium
 import geopandas as gpd
+import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 from branca.colormap import LinearColormap
@@ -26,7 +27,7 @@ def load_layers():
     wards = gpd.read_file(VECTORS / "wards_hvi.gpkg", layer="wards_hvi").to_crs(4326)
     grid = gpd.read_file(VECTORS / "grid_500m.gpkg", layer="grid").to_crs(4326)
     ranking = pd.read_csv(TABLES / "hvi_top10.csv")
-    scenario_path = TABLES / "scenario_2035.csv"
+    scenario_path = TABLES / "ml_scenario_2035.csv"
     scenario = pd.read_csv(scenario_path) if scenario_path.exists() else pd.DataFrame()
     return wards, grid, ranking, scenario
 
@@ -43,11 +44,24 @@ with left:
     st.subheader("Highest HVI wards")
     st.dataframe(ranking, use_container_width=True, hide_index=True)
     if not scenario.empty:
-        st.subheader("2035 scenario summary")
-        st.dataframe(scenario[["scenario", "built_km2", "tree_km2", "mean_dLST_c", "p5_dLST_c", "p95_dLST_c"]],
+        st.subheader("Illustrative 2035 scenario")
+        fig, ax = plt.subplots(figsize=(5.2, 2.8))
+        labels = {"bau": "BAU", "g05": "Green 5%", "g10": "Green 10%", "g20": "Green 20%"}
+        changes = scenario["delta_vs_2025_c"].to_numpy()
+        ax.bar([labels.get(value, value) for value in scenario["scenario"]], changes,
+               color=["#4c78a8", "#72b7b2", "#54a24b", "#b5cf6b"])
+        ax.axhline(0, color="#555555", linewidth=0.8, linestyle="--")
+        ax.set_ylabel("Modelled mean LST change from 2025 (°C)")
+        ax.set_ylim(min(-0.03, float(changes.min()) - 0.002), 0.005)
+        ax.grid(axis="y", alpha=0.2)
+        ax.tick_params(axis="x", rotation=20)
+        st.pyplot(fig, use_container_width=True)
+        plt.close(fig)
+        st.caption("Historical proxy land-cover transitions set the 2035 what-if; the 2025 LST Random Forest estimates the response. Changes are far below its 0.72 °C spatial-CV RMSE. This is illustrative, not a physical forecast; spatial growth back-test skill is weak.")
+        st.dataframe(scenario[["scenario", "built_km2", "tree_km2", "green_target_km2", "mean_lst_c", "delta_vs_2025_c"]],
                      use_container_width=True, hide_index=True)
     else:
-        st.info("Run scripts/52_scenario_2035.py to populate the scenario panel.")
+        st.info("Run `make phase5-scenario-ml` to populate the scenario panel.")
 
 if ward_name != "All wards":
     wards = wards.loc[wards["ward_name"] == ward_name]

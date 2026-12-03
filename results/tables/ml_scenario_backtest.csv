@@ -1,0 +1,2 @@
+calibration_intervals,prediction_interval,expected_new_built_cells,observed_new_built_cells,hits,misses,false_alarms,figure_of_merit,pooled_suitability_spatial_cv_auc,interpretation
+1995-2005;2005-2015,2015-2025,121,41,13,28,108,0.087248322147651,0.8832028091473625,Proxy-majority-class back-test; spatial location skill is exploratory

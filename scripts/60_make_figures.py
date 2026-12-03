@@ -338,25 +338,31 @@ def _hvi_map(wards_hvi: gpd.GeoDataFrame) -> None:
 
 
 def _scenario() -> None:
-    data = pd.read_csv(TABLES / "scenario_2035.csv")
-    data["label"] = data.scenario.str.replace("green_", "green ", regex=False).str.upper()
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.8))
+    data = pd.read_csv(TABLES / "ml_scenario_2035.csv")
+    labels = {"bau": "BAU", "g05": "Green 5%", "g10": "Green 10%", "g20": "Green 20%"}
+    data["label"] = data.scenario.map(labels)
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5.4))
+    fig.subplots_adjust(wspace=0.42, bottom=0.24, top=0.84)
     colors = ["#4c78a8", "#72b7b2", "#54a24b", "#b5cf6b"]
     axes[0].bar(data.label, data.built_km2, color=colors)
     axes[0].set_ylabel("Built fraction area (km²)")
-    axes[0].set_title("Projected built area", loc="left", weight="bold")
-    mid = data.mean_dLST_c.to_numpy()
-    low = mid - data.p5_dLST_c.to_numpy()
-    high = data.p95_dLST_c.to_numpy() - mid
-    axes[1].errorbar(data.label, mid, yerr=[low, high], fmt="o", capsize=4, color="#b23a48")
-    axes[1].axhline(0, color="#555555", lw=0.8)
-    axes[1].set_ylabel("Modelled ΔLST vs 2025 (°C)")
-    axes[1].set_title("Statistical association scenario", loc="left", weight="bold")
+    axes[0].set_title("2035 built area under each scenario", loc="left", weight="bold")
+    bars = axes[1].bar(data.label, data.delta_vs_2025_c, color=colors)
+    axes[1].axhline(0, color="#555555", lw=0.8, linestyle="--")
+    axes[1].set_ylim(-0.03, 0.005)
+    axes[1].set_ylabel("Modelled mean change from 2025 (°C)", labelpad=9)
+    axes[1].set_title("Estimated scenario change", loc="left", weight="bold")
+    for bar, value in zip(bars, data.delta_vs_2025_c):
+        axes[1].text(bar.get_x() + bar.get_width() / 2, value - 0.0012,
+                     f"{value:+.3f}", ha="center", va="top", fontsize=8)
     for ax in axes:
-        ax.tick_params(axis="x", rotation=25)
+        ax.tick_params(axis="x", rotation=18, labelsize=9)
         ax.grid(axis="y", alpha=0.2)
     fig.suptitle("Illustrative 2035 scenarios | 500 m cells", fontsize=13, fontweight="bold")
-    fig.text(0.01, 0.005, "Not a physical forecast; prediction ranges overlap zero and effects are far below 0.72 °C CV RMSE.", fontsize=8)
+    fig.text(0.02, 0.025,
+             "Historical LULC transitions allocate new built cells; the 2025 spatial-CV RF estimates LST response.\n"
+             "Green targets convert 5/10/20% of built cover in hot, low-tree candidate cells. Changes are far below 0.72 °C RMSE; illustrative, not a forecast.",
+             fontsize=8, ha="left", va="bottom")
     _save(fig, "fig13_scenario_2035.png")
 
 
@@ -492,7 +498,8 @@ def _report_and_claims() -> None:
     shap = pd.read_csv(TABLES / "shap_importance.csv")
     hvi = pd.read_csv(TABLES / "hvi_top10.csv")
     sensitivity = pd.read_csv(TABLES / "hvi_sensitivity.csv")
-    scenario = pd.read_csv(TABLES / "scenario_2035.csv")
+    scenario = pd.read_csv(TABLES / "ml_scenario_2035.csv")
+    scenario_backtest = pd.read_csv(TABLES / "ml_scenario_backtest.csv").iloc[0]
     db = pd.read_csv(TABLES / "db_timing.csv")
     backtest = pd.read_csv(TABLES / "backtest.csv").iloc[0]
     built = area.loc[area["class"] == 1].set_index("year")["area_km2"]
@@ -513,7 +520,7 @@ def _report_and_claims() -> None:
     moran = hot.set_index("year")["moran_i"]
     suhi = pd.read_csv(TABLES / "suhi.csv").set_index("year")["suhi_c"]
     scenario_bau = scenario.query("scenario == 'bau'").iloc[0]
-    scenario_green = scenario.query("scenario == 'green_20'").iloc[0]
+    scenario_green = scenario.query("scenario == 'g20'").iloc[0]
     q1 = db.query("query_id == 'Q1'").set_index("indexed").median_ms
     q2 = db.query("query_id == 'Q2'").set_index("indexed").median_ms
     report = f"""# HeatScape Bengaluru: land-cover change, surface heat, and ward vulnerability (1995–2025)
@@ -614,7 +621,7 @@ The five highest baseline HVI wards are {topwards}. HVI sensitivity rank correla
 
 ![Ward HVI](figures/fig12_hvi_map_top10.png)
 
-The 500 m BAU scenario contains {scenario_bau.built_km2:.2f} km² of built fraction and mean modelled ΔLST {scenario_bau.mean_dLST_c:.4f} °C versus the reconstructed 2025 baseline. The 20% green-conversion scenario yields {scenario_green.mean_dLST_c:.4f} °C. Both intervals overlap zero and the differences are much smaller than the 2025 driver model's {rf.rmse_c.mean():.2f} °C spatial-CV RMSE. This scenario does not demonstrate a material cooling effect.
+The updated scenario uses historical proxy-majority transitions from 1995–2005, 2005–2015, and 2015–2025 to estimate one more decade of built-cell growth and a spatial suitability model to rank candidate cells. The 2025 LST Random Forest then estimates the effect of changing land-cover features, while other 2025 context is held fixed. This projects 98 new built cells; its back-test for 2015–2025 allocated 121 cells against 41 observed, with 13 hits, 28 misses, 108 false alarms, and Figure of Merit {scenario_backtest.figure_of_merit:.3f}, so both growth counts and locations are weakly validated. The Green 20% case changes {scenario_green.green_target_km2:.2f} km² from built to tree within cells selected as hot and low-tree, and not across 20% of the whole city. The modelled grid mean changes are {scenario_bau.delta_vs_2025_c:+.3f} °C under BAU and {scenario_green.delta_vs_2025_c:+.3f} °C under Green 20%. These values are much smaller than the 2025 driver model's {rf.rmse_c.mean():.2f} °C spatial-CV RMSE. The 2035 map shows modelled cell-level change from the 2025 observation; it is a land-cover what-if, not a reliable physical or climate forecast. The dashboard uses a zoomed color scale to make this small modeled signal visible; do not treat pixel contrast as confidence.
 
 ![Illustrative scenario](figures/fig13_scenario_2035.png)
 
@@ -704,9 +711,15 @@ Use `environment.yml`, `.env.example`, and the documented Make targets. Packaged
     for row in sensitivity.itertuples():
         add(f"HVI sensitivity Spearman r {row.scenario}", f"{row.spearman_rho:.4f}", "results/tables/hvi_sensitivity.csv", f"scenario={row.scenario}, spearman_rho")
         add(f"HVI sensitivity top-10 overlap {row.scenario}", f"{int(row.baseline_top10_overlap)}/10", "results/tables/hvi_sensitivity.csv", f"scenario={row.scenario}, baseline_top10_overlap")
-    add("2035 BAU built area (km2)", f"{scenario_bau.built_km2:.4f}", "results/tables/scenario_2035.csv", "scenario=bau, built_km2")
-    add("2035 BAU modelled delta LST (C)", f"{scenario_bau.mean_dLST_c:.6f}", "results/tables/scenario_2035.csv", "scenario=bau, mean_dLST_c")
-    add("2035 green20 modelled delta LST (C)", f"{scenario_green.mean_dLST_c:.6f}", "results/tables/scenario_2035.csv", "scenario=green_20, mean_dLST_c")
+    add("2035 BAU built area (km2)", f"{scenario_bau.built_km2:.4f}", "results/tables/ml_scenario_2035.csv", "scenario=bau, built_km2")
+    add("2035 BAU modelled delta LST (C)", f"{scenario_bau.delta_vs_2025_c:.6f}", "results/tables/ml_scenario_2035.csv", "scenario=bau, delta_vs_2025_c")
+    add("2035 green20 modelled delta LST (C)", f"{scenario_green.delta_vs_2025_c:.6f}", "results/tables/ml_scenario_2035.csv", "scenario=g20, delta_vs_2025_c")
+    add("2035 growth back-test Figure of Merit", f"{scenario_backtest.figure_of_merit:.5f}", "results/tables/ml_scenario_backtest.csv", "prediction_interval=2015-2025, figure_of_merit")
+    for row in scenario.itertuples():
+        add(f"2035 {row.scenario} modelled mean LST (C)", f"{row.mean_lst_c:.6f}",
+            "results/tables/ml_scenario_2035.csv", f"scenario={row.scenario}, mean_lst_c")
+        add(f"2035 {row.scenario} modelled change from 2025 (C)", f"{row.delta_vs_2025_c:.6f}",
+            "results/tables/ml_scenario_2035.csv", f"scenario={row.scenario}, delta_vs_2025_c")
     add("Back-test Figure of Merit", backtest.get("fom", "see backtest.csv"), "results/tables/backtest.csv", "fom")
     for year in YEARS:
         add(f"Provisional SUHI {year} (C)", f"{suhi.loc[year]:.5f}", "results/tables/suhi.csv", f"year={year}, suhi_c")

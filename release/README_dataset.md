@@ -8,8 +8,8 @@ The original 30 m Landsat, LULC, DEM, slope, and UTFVI rasters remain in Google 
 
 ## Files
 
-- `tables/`: class areas/transitions, LST and correlations, MODIS comparison, hotspot summaries, model summaries, ward HVI ranking, 2035 scenario/back-test, database timings, and 500 m cell-year feature table.
-- `vectors/`: 500 m cell grid with annual attributes and Gi* fields, chronic hotspot result (empty under the strict all-epoch definition), ward HVI layer, back-test cells, and scenario cells.
+- `tables/`: class areas/transitions, LST and correlations, MODIS comparison, hotspot summaries, model summaries, ward HVI ranking, original and ML-based 2035 scenario/back-test tables, database timings, and 500 m cell-year feature table.
+- `vectors/`: 500 m cell grid with annual attributes and Gi* fields, chronic hotspot result (empty under the strict all-epoch definition), ward HVI layer, back-test cells, and original and ML-based scenario cells.
 - `training_points/`: 2025 auto-training sample created from stable WorldCover/Dynamic World pixels. It is a training sample, not independent validation data.
 - `figures/`: generated project figures.
 - `documentation/`: final report and claim-to-evidence register.
@@ -25,4 +25,4 @@ Analysis scripts and instructions are in the GitHub project repository. Start wi
 
 ## Known limitations
 
-Manual LULC labels and independent accuracy assessment were skipped for the deadline. SUHI values under the selected reference ring are negative and anomalous. HVI is a relative screening index without health-outcome validation. The 2035 scenario is an illustrative 500 m statistical association, not a physical forecast. The OSM building layer was omitted due laptop memory limits.
+Manual LULC labels and independent accuracy assessment were skipped for the deadline. SUHI values under the selected reference ring are negative and anomalous. HVI is a relative screening index without health-outcome validation. The ML-based 2035 output is an illustrative land-cover what-if using proxy transitions and a 2025 cross-sectional LST model; its historical growth-location back-test is weak, and it is not a physical forecast. The OSM building layer was omitted due laptop memory limits.

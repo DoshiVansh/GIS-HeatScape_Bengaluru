@@ -66,9 +66,18 @@ HVI sensitivity Spearman r sensitivity_heavy,0.9522,results/tables/hvi_sensitivi
 HVI sensitivity top-10 overlap sensitivity_heavy,6/10,results/tables/hvi_sensitivity.csv,"scenario=sensitivity_heavy, baseline_top10_overlap",scripts/60_make_figures.py,generated from existing project output
 HVI sensitivity Spearman r capacity_heavy,0.9929,results/tables/hvi_sensitivity.csv,"scenario=capacity_heavy, spearman_rho",scripts/60_make_figures.py,generated from existing project output
 HVI sensitivity top-10 overlap capacity_heavy,9/10,results/tables/hvi_sensitivity.csv,"scenario=capacity_heavy, baseline_top10_overlap",scripts/60_make_figures.py,generated from existing project output
-2035 BAU built area (km2),153.8250,results/tables/scenario_2035.csv,"scenario=bau, built_km2",scripts/60_make_figures.py,generated from existing project output
-2035 BAU modelled delta LST (C),-0.000938,results/tables/scenario_2035.csv,"scenario=bau, mean_dLST_c",scripts/60_make_figures.py,generated from existing project output
-2035 green20 modelled delta LST (C),-0.000988,results/tables/scenario_2035.csv,"scenario=green_20, mean_dLST_c",scripts/60_make_figures.py,generated from existing project output
+2035 BAU built area (km2),162.8765,results/tables/ml_scenario_2035.csv,"scenario=bau, built_km2",scripts/60_make_figures.py,generated from existing project output
+2035 BAU modelled delta LST (C),-0.001819,results/tables/ml_scenario_2035.csv,"scenario=bau, delta_vs_2025_c",scripts/60_make_figures.py,generated from existing project output
+2035 green20 modelled delta LST (C),-0.023093,results/tables/ml_scenario_2035.csv,"scenario=g20, delta_vs_2025_c",scripts/60_make_figures.py,generated from existing project output
+2035 growth back-test Figure of Merit,0.08725,results/tables/ml_scenario_backtest.csv,"prediction_interval=2015-2025, figure_of_merit",scripts/60_make_figures.py,generated from existing project output
+2035 bau modelled mean LST (C),36.836474,results/tables/ml_scenario_2035.csv,"scenario=bau, mean_lst_c",scripts/60_make_figures.py,generated from existing project output
+2035 bau modelled change from 2025 (C),-0.001819,results/tables/ml_scenario_2035.csv,"scenario=bau, delta_vs_2025_c",scripts/60_make_figures.py,generated from existing project output
+2035 g05 modelled mean LST (C),36.831500,results/tables/ml_scenario_2035.csv,"scenario=g05, mean_lst_c",scripts/60_make_figures.py,generated from existing project output
+2035 g05 modelled change from 2025 (C),-0.006793,results/tables/ml_scenario_2035.csv,"scenario=g05, delta_vs_2025_c",scripts/60_make_figures.py,generated from existing project output
+2035 g10 modelled mean LST (C),36.826764,results/tables/ml_scenario_2035.csv,"scenario=g10, mean_lst_c",scripts/60_make_figures.py,generated from existing project output
+2035 g10 modelled change from 2025 (C),-0.011529,results/tables/ml_scenario_2035.csv,"scenario=g10, delta_vs_2025_c",scripts/60_make_figures.py,generated from existing project output
+2035 g20 modelled mean LST (C),36.815199,results/tables/ml_scenario_2035.csv,"scenario=g20, mean_lst_c",scripts/60_make_figures.py,generated from existing project output
+2035 g20 modelled change from 2025 (C),-0.023093,results/tables/ml_scenario_2035.csv,"scenario=g20, delta_vs_2025_c",scripts/60_make_figures.py,generated from existing project output
 Back-test Figure of Merit,0.044444444444444446,results/tables/backtest.csv,fom,scripts/60_make_figures.py,generated from existing project output
 Provisional SUHI 1995 (C),-2.00288,results/tables/suhi.csv,"year=1995, suhi_c",scripts/60_make_figures.py,generated from existing project output
 Provisional SUHI 2005 (C),-2.08068,results/tables/suhi.csv,"year=2005, suhi_c",scripts/60_make_figures.py,generated from existing project output

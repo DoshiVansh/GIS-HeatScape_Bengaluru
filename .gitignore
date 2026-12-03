@@ -44,6 +44,7 @@ reports/*
 !reports/final_report.pdf
 !reports/claim_register.csv
 !reports/demo_script.md
+!reports/HeatScape_Bengaluru_Project_Guide.md
 release/*
 !release/.gitkeep
 !release/README_dataset.md

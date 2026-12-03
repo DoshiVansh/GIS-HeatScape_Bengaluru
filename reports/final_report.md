@@ -96,7 +96,7 @@ The five highest baseline HVI wards are D.V Gundappa Ward, Hongasandra, Govindap
 
 ![Ward HVI](figures/fig12_hvi_map_top10.png)
 
-The 500 m BAU scenario contains 153.83 km² of built fraction and mean modelled ΔLST -0.0009 °C versus the reconstructed 2025 baseline. The 20% green-conversion scenario yields -0.0010 °C. Both intervals overlap zero and the differences are much smaller than the 2025 driver model's 0.72 °C spatial-CV RMSE. This scenario does not demonstrate a material cooling effect.
+The updated scenario uses historical proxy-majority transitions from 1995–2005, 2005–2015, and 2015–2025 to estimate one more decade of built-cell growth and a spatial suitability model to rank candidate cells. The 2025 LST Random Forest then estimates the effect of changing land-cover features, while other 2025 context is held fixed. This projects 98 new built cells; its back-test for 2015–2025 allocated 121 cells against 41 observed, with 13 hits, 28 misses, 108 false alarms, and Figure of Merit 0.087, so both growth counts and locations are weakly validated. The Green 20% case changes 5.99 km² from built to tree within cells selected as hot and low-tree, and not across 20% of the whole city. The modelled grid mean changes are -0.002 °C under BAU and -0.023 °C under Green 20%. These values are much smaller than the 2025 driver model's 0.72 °C spatial-CV RMSE. The 2035 map shows modelled cell-level change from the 2025 observation; it is a land-cover what-if, not a reliable physical or climate forecast. The dashboard uses a zoomed color scale to make this small modeled signal visible; do not treat pixel contrast as confidence.
 
 ![Illustrative scenario](figures/fig13_scenario_2035.png)
 

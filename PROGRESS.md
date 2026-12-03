@@ -92,8 +92,27 @@ Scenario adaptation: the original plan asked for 30 m pixel simulations, but tho
 | T-6.1 Figures | Complete locally | `scripts/60_make_figures.py` builds 15 numbered figures plus supplementary Figure 11b from result tables and GeoPackages. Map panels show 500 m summaries, not the hosted 30 m imagery. Figure 15 transparently states that independent LULC accuracy was not computed. |
 | T-6.2 README | Complete locally | Public App URL, three headline figures, metric table, setup/reproduction notes, licenses, and limitations are included. Zenodo DOI remains pending. |
 | T-6.3 Report and claim register | Complete locally | `reports/final_report.md`, PDF, and `reports/claim_register.csv` are generated from result tables and metrics. Pandoc and XeLaTeX are required to regenerate the PDF. |
-| T-6.4 Release package | Complete locally; publication pending | `scripts/61_build_release.py` generated a 50-file, 24.8 MB payload plus a 16.8 MB Zenodo-ready ZIP, with derived tables, selected vectors, figures, report, metadata, attribution notes, and SHA-256 checksums. All payload checksums and ZIP integrity pass. Raster imagery/raw OSM are not bundled. Owner must replace creator placeholder and publish on Zenodo. |
+| T-6.4 Release package | Complete locally; publication pending | Refreshed with `scripts/61_build_release.py`: 55 payload files (26.1 MB) in a 17.1 MB ZIP, including the ML scenario tables/vector, updated report/claim register, figures, metadata, attribution notes, and checksums. Raster imagery/raw OSM are not bundled. Owner must replace creator placeholder and publish on Zenodo. |
 | T-6.5 Fresh-clone reproduction | Pending owner run | Must be executed after commit from a fresh clone. GEE phases need an authenticated project; PostGIS phases need Docker. |
 | T-6.6 Demo rehearsal and freeze | Pending team | `reports/demo_script.md` is prepared. Team must assign speakers, rehearse twice, record backup video, then create final tags. |
 
 **Phase 6 status:** Local deliverables are complete and regenerated with `make phase6` in the `heatscape` Conda environment. The PDF contains 16 pages; the claim register covers the report's result and method claims. `git diff --check`, release payload checksums, ZIP hash, and ZIP integrity pass. The formal gate remains open until the owner completes Zenodo publication, fresh-clone reproduction after commit, two timed rehearsals, and backup capture; final Git tags follow those actions. No new Earth Engine task or screenshot is required for Phase 6.
+
+## Dashboard scenario follow-up
+
+| Task | Status | Evidence / next action |
+|---|---|---|
+| Dashboard visual refresh | Complete | Owner confirmed revised fixed sidebar, legends, swipe maps and HVI ranking in incognito. The ML scenario follow-up below supersedes the earlier static chart. |
+
+The initial chart was superseded by the ML scenario below. Its limits should not be confused with uncertainty bounds from the earlier chart.
+
+## ML-based 2035 scenario follow-up
+
+| Task | Status | Evidence / next action |
+|---|---|---|
+| Historical growth + temperature scenario | Implemented and run locally | `scripts/54_ml_scenario_2035.py` pools 1995–2025 proxy-LULC transitions, ranks future built-cell candidates with a spatial Random Forest, and estimates land-cover-linked LST changes with the Phase 4 2025 LST RF. Outputs include four scenarios, a temporal back-test, GeoPackage, and Earth Engine Shapefile ZIP. |
+| Scenario evidence | Complete locally | 98 new BAU built cells; Green 20 changes 5.99 km² in the selected hot/low-tree candidate cells. Mean changes: BAU −0.0018 °C; Green 5 −0.0068 °C; Green 10 −0.0115 °C; Green 20 −0.0231 °C. All are far below 0.72 °C spatial-CV RMSE. Back-test allocated 121 cells against 41 observed, with 13 hits, 28 misses, 108 false alarms (FoM 0.087); growth counts and locations are weakly supported. |
+| Updated dashboard source | Source aligned to uploaded asset; app update pending | Owner screenshot shows successful ingestion at `projects/headscape-bengaluru/assets/scenario_ml_2035_gee` (project root). Local `gee/04_dashboard_app.js` now uses this exact asset path and adds absolute-temperature and modelled-ΔLST layers. The owner must share this new table with App viewers, replace the older Code Editor source with the local version, run, and update the existing App. |
+| Updated report and guide | Complete locally | `scripts/60_make_figures.py`, the generated report/claim register, README, `reports/HeatScape_Bengaluru_Project_Guide.md`, and Phase 5 notes describe the ML scenario and its validation limits. |
+
+The scenario is an illustrative land-cover what-if, not a physical forecast. It holds 2025 weather/climate, population, and other context fixed. The ΔLST map is deliberately stretched to show small modelled spatial changes; colors are not a measure of confidence. The low back-test Figure of Merit and unvalidated proxy LULC maps limit conclusions about where growth will occur.

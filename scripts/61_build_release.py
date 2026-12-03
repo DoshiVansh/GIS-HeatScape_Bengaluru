@@ -38,6 +38,7 @@ def main() -> None:
         "lst_summary.csv", "lst_by_class.csv", "suhi.csv", "correlations.csv", "modis_check.csv",
         "utfvi_class_area.csv", "hotspot_summary.csv", "shap_importance.csv", "driver_cv.csv",
         "vif.csv", "hvi_top10.csv", "hvi_sensitivity.csv", "scenario_2035.csv", "backtest.csv",
+        "ml_scenario_2035.csv", "ml_scenario_backtest.csv",
         "db_timing.csv", "greening_priority.csv", "grid_features_long.csv",
     ]
     for name in tables:
@@ -49,6 +50,7 @@ def main() -> None:
         ("data/processed/vectors/wards_hvi.gpkg", "vectors/wards_hvi.gpkg"),
         ("data/processed/vectors/backtest_2025_cells.gpkg", "vectors/backtest_2025_cells.gpkg"),
         ("data/processed/vectors/scenario_2035_grid.gpkg", "vectors/scenario_2035_grid.gpkg"),
+        ("data/processed/vectors/scenario_ml_2035_grid.gpkg", "vectors/scenario_ml_2035_grid.gpkg"),
     ]
     for source, dest in vectors:
         if _copy(source, dest):
@@ -59,6 +61,12 @@ def main() -> None:
         included.append("documentation/final_report.pdf")
     if _copy("reports/claim_register.csv", "documentation/claim_register.csv"):
         included.append("documentation/claim_register.csv")
+    for source, dest in [
+        ("reports/HeatScape_Bengaluru_Project_Guide.md", "documentation/HeatScape_Bengaluru_Project_Guide.md"),
+        ("results/tables/phase5_notes.md", "documentation/phase5_notes.md"),
+    ]:
+        if _copy(source, dest):
+            included.append(dest)
     for figure in sorted((ROOT / "reports/figures").glob("*.png")):
         dest = RELEASE / "figures" / figure.name
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -75,8 +83,8 @@ The original 30 m Landsat, LULC, DEM, slope, and UTFVI rasters remain in Google 
 
 ## Files
 
-- `tables/`: class areas/transitions, LST and correlations, MODIS comparison, hotspot summaries, model summaries, ward HVI ranking, 2035 scenario/back-test, database timings, and 500 m cell-year feature table.
-- `vectors/`: 500 m cell grid with annual attributes and Gi* fields, chronic hotspot result (empty under the strict all-epoch definition), ward HVI layer, back-test cells, and scenario cells.
+- `tables/`: class areas/transitions, LST and correlations, MODIS comparison, hotspot summaries, model summaries, ward HVI ranking, original and ML-based 2035 scenario/back-test tables, database timings, and 500 m cell-year feature table.
+- `vectors/`: 500 m cell grid with annual attributes and Gi* fields, chronic hotspot result (empty under the strict all-epoch definition), ward HVI layer, back-test cells, and original and ML-based scenario cells.
 - `training_points/`: 2025 auto-training sample created from stable WorldCover/Dynamic World pixels. It is a training sample, not independent validation data.
 - `figures/`: generated project figures.
 - `documentation/`: final report and claim-to-evidence register.
@@ -92,7 +100,7 @@ Analysis scripts and instructions are in the GitHub project repository. Start wi
 
 ## Known limitations
 
-Manual LULC labels and independent accuracy assessment were skipped for the deadline. SUHI values under the selected reference ring are negative and anomalous. HVI is a relative screening index without health-outcome validation. The 2035 scenario is an illustrative 500 m statistical association, not a physical forecast. The OSM building layer was omitted due laptop memory limits.
+Manual LULC labels and independent accuracy assessment were skipped for the deadline. SUHI values under the selected reference ring are negative and anomalous. HVI is a relative screening index without health-outcome validation. The ML-based 2035 output is an illustrative land-cover what-if using proxy transitions and a 2025 cross-sectional LST model; its historical growth-location back-test is weak, and it is not a physical forecast. The OSM building layer was omitted due laptop memory limits.
 """
     (RELEASE / "README_dataset.md").write_text(dataset_readme)
     included.append("README_dataset.md")
@@ -106,12 +114,12 @@ Manual LULC labels and independent accuracy assessment were skipped for the dead
     metadata = {
         "title": "HeatScape Bengaluru: Derived Urban Land-Cover and Surface-Heat Outputs, 1995–2025",
         "upload_type": "dataset",
-        "description": "Derived 500 m grid, ward screening, land-cover proxy summaries, Landsat surface-temperature summaries, spatial statistics, model results, scenario outputs, figures, and report for the HeatScape Bengaluru student project. Manual LULC reference labels and independent accuracy assessment were not completed; class-dependent outputs are provisional proxies. LST is surface skin temperature, HVI is relative, and 2035 outputs are illustrative statistical scenarios.",
+        "description": "Derived 500 m grid, ward screening, land-cover proxy summaries, Landsat surface-temperature summaries, spatial statistics, model results, scenario outputs, figures, and report for the HeatScape Bengaluru student project. Manual LULC reference labels and independent accuracy assessment were not completed; class-dependent outputs are provisional proxies. LST is surface skin temperature, HVI is relative, and the ML-based 2035 land-cover what-if is not a physical forecast; its historical growth-location back-test is weak.",
         "creators": [{"name": "HeatScape Bengaluru student project team", "affiliation": "Add team institution and authors before Zenodo publication"}],
         "keywords": ["Bengaluru", "urban heat", "land surface temperature", "land-cover change", "Google Earth Engine", "PostGIS", "spatial analysis"],
         "license": "CC-BY-4.0",
         "version": "1.0.0",
-        "publication_date": "2026-12-03",
+        "publication_date": "2026-12-04",
         "related_identifiers": [],
         "notes": "Zenodo DOI pending owner publication. OSM-derived fields retain ODbL obligations; see README_dataset.md."
     }

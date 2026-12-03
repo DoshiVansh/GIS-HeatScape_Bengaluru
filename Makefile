@@ -1,7 +1,7 @@
 PY ?= python
 PHASE ?=
 
-.PHONY: setup lint db-up db-down check phase0 phase1 phase2-prepare phase2 phase2-evaluate phase2-auto-fallback phase3 phase3-lst phase3-landcover phase4 phase4-grid phase4-hotspots phase4-drivers phase4-hvi phase5 phase5-db phase5-index phase5-scenario phase5-gee-ward dashboard-local phase6
+.PHONY: setup lint db-up db-down check phase0 phase1 phase2-prepare phase2 phase2-evaluate phase2-auto-fallback phase3 phase3-lst phase3-landcover phase4 phase4-grid phase4-hotspots phase4-drivers phase4-hvi phase5 phase5-db phase5-index phase5-scenario phase5-scenario-ml phase5-gee-ward dashboard-local phase6
 
 setup:
 	$(PY) -m pip install -e . --no-deps
@@ -80,6 +80,9 @@ phase5-index:
 
 phase5-scenario:
 	$(PY) scripts/52_scenario_2035.py
+
+phase5-scenario-ml:
+	$(PY) scripts/54_ml_scenario_2035.py
 
 phase5-gee-ward:
 	$(PY) scripts/53_export_wards_gee.py
