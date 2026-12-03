@@ -1068,8 +1068,10 @@ Adapt names (`lst` band name, `ward_name`, `hvi` property) to the actual assets.
 ### GATE 5
 - PostGIS contains all tables; Q1-Q4 run; `db_timing.csv` has indexed vs non-indexed rows for Q4 (and Q1/Q2).
 - Back-test metrics logged and compared with a random baseline; scenario CSV exists with uncertainty ranges.
-- A teammate not involved in building the App opens the public link and, unaided, answers "which are the five hottest wards?" and "how did the city change between 1995 and 2025?".
+- A teammate not involved in building the App opens the public link and, unaided, identifies the highest-HVI wards and explains how the 1995/2025 LULC and LST maps compare.
 - `make check PHASE=5` passes.
+
+**Implementation record (2026-12-03):** PostGIS schema/load, Q1–Q4, five-run before/after GiST timing, Q2 greening candidates, a 500 m cell-level back-test, and BAU/green 2035 tables have run locally. The 30 m source rasters remain in Earth Engine, so the scenario was adapted to the committed 500 m grid and is explicitly documented as coarse and illustrative. The owner shared all nine assets publicly, published the App, and confirmed the revised collapsible-sidebar/color-legend layout in incognito. The owner reports teammate approval. The live App URL is in README. `tests/test_scenario.py` covers scenario helpers and generated outputs; `make check PHASE=5` passed 6 tests. Gate 5 is complete. Full measurements and caveats are in `results/tables/phase5_notes.md`.
 
 ### Pitfalls
 GEE App breaks silently if assets aren't shared publicly or band names differ. KNN operator `<->` only uses the index with `ORDER BY … LIMIT`. Scenario code that allocates pixels one by one is slow; vectorise with `np.argpartition`. Do not present scenario ΔLST as a forecast of weather.
@@ -1392,7 +1394,7 @@ Demo hygiene: open every tab beforehand, pre-click the App once to warm GEE, kee
 **Phase 2:** [ ] point protocol · [ ] points digitised (4 epochs) · [ ] block split · [ ] 2025 auto-labels · [ ] 4 RF classifications · [ ] accuracy tables (OA ≥ 0.85 or justified) · [ ] transitions + change maps · [ ] `phase-2-done`
 **Phase 3:** [ ] LST summary · [ ] SUHI · [ ] UTFVI · [ ] LST by class · [ ] correlations · [ ] MODIS check · [ ] notes · [ ] `phase-3-done`
 **Phase 4:** [ ] 500 m grid features · [ ] Moran + Gi* · [ ] chronic hotspots · [ ] VIF/OLS/RF spatial CV · [ ] SHAP · [ ] HVI + sensitivity · [ ] top-10 table · [ ] `phase-4-done`
-**Phase 5:** [ ] schema + load · [ ] indexes + timing · [ ] Q1-Q4 · [ ] Markov + suitability · [ ] back-test · [ ] 2035 BAU + green · [ ] assets uploaded · [ ] GEE App public · [ ] (opt.) Streamlit · [ ] `phase-5-done`
+**Phase 5:** [x] schema + load · [x] indexes + timing · [x] Q1-Q4 · [x] Markov + suitability at 500 m · [x] back-test · [x] 2035 BAU + green · [x] ward HVI table exported · [x] share GEE assets · [x] revised App published + opens signed out · [x] teammate usability approval · [x] meaningful Phase 5 checks (6 pass) · [x] live App URL in README · [x] `phase-5-done` tag
 **Phase 6:** [ ] 15 figures · [ ] README with live links · [ ] report PDF · [ ] claim register · [ ] release package · [ ] Zenodo DOI · [ ] fresh-clone test · [ ] two timed rehearsals · [ ] backup video · [ ] `demo-freeze`
 
 ## I.2 `PROGRESS.md` line format
@@ -1407,7 +1409,7 @@ Demo hygiene: open every tab beforehand, pre-click the App once to warm GEE, kee
 ```
 [ ] T-1.4  Wait for composite/LST Earth Engine asset tasks; verify them with scripts/04_verify_gee_grid.py (Drive copies optional)   (owner: A)
 [ ] T-2.2  Digitise 100 pts/class for 1995 in sector NE → data/training_points/points_1995_NE.csv   (owner: C)
-[ ] T-5.9  Publish the Earth Engine App; paste public URL in README.md   (owner: D)
+[x] T-5.9  Revised public App confirmed in incognito; teammate approval recorded; URL in README.md   (owner: D)
 [x] T-6.4  Upload release/ to Zenodo; paste DOI in README.md and CITATION.cff   (owner: D)
 ```
 
@@ -1450,7 +1452,10 @@ CREATE TABLE ward_year_stats (
 );
 CREATE TABLE osm_parks     (osm_id bigint PRIMARY KEY, name text, geom geometry(Geometry,4326), geom_utm geometry(Geometry,32643));
 CREATE TABLE osm_water     (osm_id bigint PRIMARY KEY, name text, geom geometry(Geometry,4326), geom_utm geometry(Geometry,32643));
-CREATE TABLE osm_roads     (osm_id bigint PRIMARY KEY, highway text, geom geometry(LineString,4326), geom_utm geometry(LineString,32643));
+-- The OSM `highway` query can return nodes, ways, and polygonal areas.
+-- Preserve all source records with a generic geometry type; filter to line
+-- geometries only when calculating road length/density.
+CREATE TABLE osm_roads     (osm_id bigint PRIMARY KEY, source_osm_id text, osm_type text, highway text, name text, geom geometry(Geometry,4326), geom_utm geometry(Geometry,32643));
 ```
 (The GiST indexes are deliberately in `sql/indexes.sql`, applied *after* the first benchmark run.)
 

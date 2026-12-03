@@ -19,3 +19,13 @@
 - [x] T-4.3 Owner ran `make phase4-drivers`: OLS spatial-CV R²=0.766/RMSE=0.74 °C; RF spatial-CV R²=0.782/RMSE=0.72 °C; SHAP outputs and model saved.
 - [x] T-4.4 Owner ran `make phase4-hvi`; all 369 wards have HVI values and scenario ranks. Top-10 and rank-sensitivity outputs were written; see `results/tables/phase4_notes.md`.
 - [x] Gate 4: `conda run -n heatscape make check PHASE=4` passed (8 tests plus generated-output validation: 12,184 cell-year rows, 3,046 grid cells, 369 wards). HVI was rerun; ward scores/ranks and both HVI CSVs were unchanged. Phase 4 is complete; retain the separate Phase 2 proxy-LULC/accuracy caveat.
+- [x] T-5.1–5.4 PostGIS schema/load, four SQL queries, GiST benchmark, and Q2 greening-priority export ran locally. PostGIS retains all 245,647 mixed-geometry OSM road-source records; Phase 4 road density uses line geometries only. The refreshed DB timing results and eight candidate cells are in `results/tables/`.
+- [x] T-5.5–5.7 Coarse 500 m cell-level scenario/back-test reran after the road-density correction: κ=0.864, FoM=0.044 vs random 0.007, expected 42 built-cell conversions in 2035. Interpret cautiously; source classes are unvalidated proxies, back-test location agreement is modest, and green ΔLST is near zero.
+- [x] T-5.8 The `wards_hvi` table asset export completed at `projects/headscape-bengaluru/assets/heatscape/wards_hvi` (task `MHX2JWSSRMXL2SM4BEPAHXYL`).
+- [x] T-5.8 Owner reports public read access enabled for all nine App assets: `wards_hvi`, `lulc_1995/2005/2015/2025`, and `lst_1995/2005/2015/2025`.
+- [x] T-5.9 Owner published the public Earth Engine App `heatscape-bengaluru` under `cloud/headscape-bengaluru`.
+- [x] T-5.9 Owner confirmed the published app opens in incognito; screenshots show the maps and top-10 HVI list load without sign-in.
+- [x] T-5.9 Owner republished the revised UI from `gee/04_dashboard_app.js`; incognito screenshot confirms the fixed sidebar, layer-specific color legend, maps, and HVI list render publicly.
+- [x] T-5.9 Owner reports teammate approval of the public dashboard; live URL added to README.
+- [x] T-5.10 Optional local Streamlit companion implemented in `app/streamlit_app.py`; `make dashboard-local` runs it.
+- [x] Gate 5 complete: database/scenario workflows, public App, teammate approval, live URL, and six Phase 5 checks passed. The Phase 2 independent LULC accuracy gate remains a separate limitation.

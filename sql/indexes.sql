@@ -1,1 +1,10 @@
--- Spatial indexes are implemented in Phase 5.
+CREATE INDEX IF NOT EXISTS idx_wards_geom_utm ON wards USING GIST (geom_utm);
+CREATE INDEX IF NOT EXISTS idx_wards_geom ON wards USING GIST (geom);
+CREATE INDEX IF NOT EXISTS idx_grid_geom_utm ON grid_cells USING GIST (geom_utm);
+CREATE INDEX IF NOT EXISTS idx_grid_geom ON grid_cells USING GIST (geom);
+CREATE INDEX IF NOT EXISTS idx_grid_centroid_utm ON grid_cells USING GIST (centroid_utm);
+CREATE INDEX IF NOT EXISTS idx_parks_geom_utm ON osm_parks USING GIST (geom_utm);
+CREATE INDEX IF NOT EXISTS idx_parks_geom ON osm_parks USING GIST (geom);
+CREATE INDEX IF NOT EXISTS idx_water_geom_utm ON osm_water USING GIST (geom_utm);
+CREATE INDEX IF NOT EXISTS idx_roads_geom_utm ON osm_roads USING GIST (geom_utm);
+CREATE INDEX IF NOT EXISTS idx_chronic_centroid_utm ON chronic_hotspots USING GIST (centroid_utm);

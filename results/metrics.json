@@ -788,23 +788,23 @@
     "note": "hot95+ in at least three epochs"
   },
   "ols.cv_r2": {
-    "value": 0.7664905831520903,
+    "value": 0.7663639232796735,
     "note": "GroupKFold by 5 km blocks"
   },
   "ols.cv_rmse_c": {
-    "value": 0.7440587946568726,
+    "value": 0.7442506664501332,
     "note": "Mean fold RMSE in degrees Celsius"
   },
   "ols.adjusted_r2": {
-    "value": 0.7836229969493514,
+    "value": 0.7835920833151746,
     "note": "VIF-reduced predictors: ['ndbi_mean', 'mndwi_mean', 'pct_built', 'pct_tree', 'pct_water', 'elev_mean', 'slope_mean', 'road_density', 'dist_water_m', 'dist_park_m', 'pop_density']"
   },
   "rf.cv_r2": {
-    "value": 0.7819197066559902,
+    "value": 0.7820706930614086,
     "note": "GroupKFold by 5 km blocks; non-water-dominated 2025 cells"
   },
   "rf.cv_rmse_c": {
-    "value": 0.7184473444658189,
+    "value": 0.7182356331000606,
     "note": "Mean fold RMSE in degrees Celsius"
   },
   "shap.top5": {
@@ -851,5 +851,73 @@
   "hvi.n_wards": {
     "value": 369,
     "note": "All intersecting 500 m cells weighted by grid/ward overlap area"
+  },
+  "scenario.backtest_kappa": {
+    "value": 0.864172106794306,
+    "note": "500 m majority class binary built/not-built"
+  },
+  "scenario.backtest_fom": {
+    "value": 0.044444444444444446,
+    "note": "New-build change cells; 2005-2015 calibration applied to 2015-2025"
+  },
+  "scenario.backtest_fom_random": {
+    "value": 0.007263047845095531,
+    "note": "Mean of 100 random allocations with same predicted count"
+  },
+  "scenario.backtest_spatial_cv_auc": {
+    "value": 0.8873028710985966,
+    "note": "Suitability RF spatial GroupKFold AUC"
+  },
+  "scenario.expected_gain_cells_2035": {
+    "value": 42,
+    "note": "Markov expected built-cell conversions"
+  },
+  "scenario.allocated_gain_cells_2035": {
+    "value": 42,
+    "note": "500 m cell allocation, capped by eligible non-water cells"
+  },
+  "scenario.lst_delta_bau_c": {
+    "value": -0.0009379625534069298,
+    "note": "Mean RF delta vs 2025 baseline; association, not physical simulation"
+  },
+  "scenario.lst_delta_green_c": {
+    "value": -0.0009470166659250127,
+    "note": "First configured green fraction; association, not physical simulation"
+  },
+  "db.q1_ms_noindex": {
+    "value": 3.1064999999999996,
+    "note": "Median of four EXPLAIN ANALYZE runs after warm-up"
+  },
+  "db.q1_ms_index": {
+    "value": 3.0965,
+    "note": "Median of four EXPLAIN ANALYZE runs after warm-up"
+  },
+  "db.speedup_q1": {
+    "value": 1.003229452607783,
+    "note": "Observed local ratio; small project scale, not a general speed claim"
+  },
+  "db.q2_ms_noindex": {
+    "value": 1.5190000000000001,
+    "note": "Median of four EXPLAIN ANALYZE runs after warm-up"
+  },
+  "db.q2_ms_index": {
+    "value": 1.3625,
+    "note": "Median of four EXPLAIN ANALYZE runs after warm-up"
+  },
+  "db.speedup_q2": {
+    "value": 1.114862385321101,
+    "note": "Observed local ratio; small project scale, not a general speed claim"
+  },
+  "db.q4_ms_noindex": {
+    "value": 0.042499999999999996,
+    "note": "Median of four EXPLAIN ANALYZE runs after warm-up"
+  },
+  "db.q4_ms_index": {
+    "value": 0.0215,
+    "note": "Median of four EXPLAIN ANALYZE runs after warm-up"
+  },
+  "db.speedup_q4": {
+    "value": 1.9767441860465116,
+    "note": "Observed local ratio; small project scale, not a general speed claim"
   }
 }

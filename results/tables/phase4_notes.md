@@ -30,7 +30,9 @@ memory as one complete layer.
   LST pixels. Elevation, slope, and 2025 WorldPop are static cell attributes.
 - The `pct_*` LULC columns store proportions on [0, 1] so the five class
   fractions sum to one; the prefix follows the predictor names in the plan.
-- Road density is total OSM road length per square kilometre. Water and park
+- Road density is total OSM road-line length per square kilometre. Only
+  LineString and MultiLineString geometries contribute; the source also has
+  points and polygons, whose perimeters are not road length. Water and park
   proximity are centroid distances to the nearest available OSM geometry.
 - Queen contiguity is used for Moran and Gi*. Any queen-weight islands are
   connected to their eight nearest grid cells. Hotspot classes use the
@@ -71,6 +73,15 @@ epochs. PySAL emitted a non-fatal warning: with row-standardized weights and
 `star=True`, it uses the maximum neighbor weight in each row for the self-weight.
 These Gi* results use that default. The 999-permutation p-value is reported at
 its minimum resolution (0.001). The Phase 2 proxy LULC limitation still applies.
+
+After an audit of the mixed-geometry OSM roads source, the Phase 4 grid was
+recomputed with line geometries only. The earlier implementation had counted
+polygon boundaries as road length: 63.33 km in aggregate across 107 cells,
+with a maximum local inflation of 30.25%. The corrected line-only road-density
+feature was propagated through hotspot, driver, HVI, scenario, and PostGIS
+outputs. Annual Earth Engine reductions and static raster features were reused
+from cache; no new imagery export was started. Driver validation summaries and
+HVI ward rankings were unchanged at the reported precision.
 
 The 2025 driver model completed. OLS GroupKFold by 5 km block: mean R²=0.766,
 mean RMSE=0.74 °C, adjusted R²=0.784. Random Forest spatial CV: mean R²=0.782,

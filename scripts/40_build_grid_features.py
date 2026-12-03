@@ -264,6 +264,12 @@ def _road_lengths_chunked(grid: gpd.GeoDataFrame, tile_size: int = 5000) -> pd.S
         if roads.empty:
             continue
         roads = roads.to_crs("EPSG:32643")
+        # This field is road-network length per area, so only OSM linework
+        # contributes. The source GeoPackage also preserves point and polygon
+        # OSM features for other uses; polygon boundaries are not road length.
+        roads = roads.loc[roads.geometry.geom_type.isin(["LineString", "MultiLineString"])]
+        if roads.empty:
+            continue
         polygons = selection.geometry.to_numpy()
         tree = STRtree(polygons)
         local = np.zeros(len(selection), dtype=float)

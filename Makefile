@@ -1,7 +1,7 @@
 PY ?= python
 PHASE ?=
 
-.PHONY: setup lint db-up db-down check phase0 phase1 phase2-prepare phase2 phase2-evaluate phase2-auto-fallback phase3 phase3-lst phase3-landcover phase4 phase4-grid phase4-hotspots phase4-drivers phase4-hvi phase5 phase6
+.PHONY: setup lint db-up db-down check phase0 phase1 phase2-prepare phase2 phase2-evaluate phase2-auto-fallback phase3 phase3-lst phase3-landcover phase4 phase4-grid phase4-hotspots phase4-drivers phase4-hvi phase5 phase5-db phase5-index phase5-scenario phase5-gee-ward dashboard-local phase6
 
 setup:
 	$(PY) -m pip install -e . --no-deps
@@ -70,7 +70,22 @@ phase4-hvi:
 	$(PY) scripts/43_hvi.py
 
 phase5:
-	$(PY) scripts/50_load_postgis.py && $(PY) scripts/51_index_benchmark.py && $(PY) scripts/52_scenario_2035.py
+	$(MAKE) phase5-db && $(MAKE) phase5-index && $(MAKE) phase5-scenario
+
+phase5-db:
+	$(PY) scripts/50_load_postgis.py --chunk-size 5000
+
+phase5-index:
+	$(PY) scripts/51_index_benchmark.py
+
+phase5-scenario:
+	$(PY) scripts/52_scenario_2035.py
+
+phase5-gee-ward:
+	$(PY) scripts/53_export_wards_gee.py
+
+dashboard-local:
+	streamlit run app/streamlit_app.py
 
 phase6:
 	$(PY) scripts/60_make_figures.py && $(PY) scripts/61_build_release.py

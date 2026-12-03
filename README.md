@@ -10,7 +10,7 @@ An open, reproducible study of Bengaluru's land-cover change and land-surface he
 - Analysis grid: 500 m; ward polygons are the decision unit (1 km grid fallback).
 - Dashboard MVP: Google Earth Engine App.
 
-These are planned methods and outputs; results will be reported only after analysis and validation.
+The historical maps and results are now available. Important limits remain: Phase 2 manual labels and independent accuracy assessment were skipped, so LULC-derived findings are provisional; Phase 3 SUHI is negative under the current reference-ring definition; Phase 5 scenarios are illustrative 500 m cell-level statistical associations, not physical forecasts.
 
 The current ward boundary input is OpenCity's [final 2025 Greater Bengaluru Authority ward map](https://data.opencity.in/dataset/gba-wards-delimitation-2025), listed as 369 wards, downloaded from a [direct GeoJSON mirror](https://bharatlas.com/view/wards_bengaluru_gba). It represents a newer and broader boundary vintage than older BBMP ward files, so confirm it matches the accepted course proposal. The same 2025 boundaries will be used to aggregate every epoch; historical ward statistics therefore describe today's geography, not historical ward lines. OpenStreetMap data will be attributed to OpenStreetMap contributors under the ODbL.
 
@@ -57,3 +57,20 @@ Phase 2 classifies the four Landsat composites into built-up, tree/dense vegetat
 After the Phase 2 fallback assets finish exporting, run `make phase3` for LST summaries, provisional SUHI, UTFVI, LST-by-class, index correlations and MODIS checks, then run `make check PHASE=3`. If LULC assets are not yet ready, `make phase3-lst` runs the LST-only, UTFVI and MODIS parts first. SUHI and class-wise results use provisional LULC masks; describe them accordingly. `make phase3-landcover` can run those later.
 
 After UTFVI exports finish, run `gee/02_phase3_visual_qa.js` in the Earth Engine Code Editor. Inspect LST holes and UTFVI patterns for 2025, then repeat with `year` set to 1995, 2005 and 2015. LST is land-surface skin temperature; differences across epochs also reflect sensor and acquisition differences.
+
+## Phase 5 workflow
+
+Phase 5 loads the Phase 4 products and OSM vectors into PostGIS, benchmarks four spatial SQL queries before and after GiST indexes, derives a greening-priority list, and runs a coarse-cell Markov/suitability back-test plus BAU and green 2035 scenarios. See [Phase 5 methods and limits](results/tables/phase5_notes.md).
+
+**Live Earth Engine dashboard:** [HeatScape Bengaluru](https://headscape-bengaluru.projects.earthengine.app/view/heatscape-bengaluru). The public App compares LULC proxy and Landsat surface-temperature layers across 1995–2025 and displays relative ward HVI. The owner confirmed the updated layout in incognito and reports teammate approval. LULC remains unvalidated proxy data, and LST is land-surface skin temperature rather than air temperature.
+
+```bash
+docker compose up -d --wait db
+make phase5-db
+make phase5-index
+make phase5-scenario
+```
+
+The OSM `highway` query result is loaded in 5,000-feature chunks into a generic PostGIS geometry column, preserving its line, point, and polygon records. The scenario workflow uses the committed 500 m cell-year table because the 30 m LULC rasters remain in Earth Engine and are not downloaded locally. The 35 MB Phase 4 RF model is ignored by Git; if it is missing, recreate it with `make phase4-drivers` before `make phase5-scenario`.
+
+The Earth Engine App source is in `gee/04_dashboard_app.js`. Its nine required assets (`wards_hvi`, four `lulc_*` images, and four `lst_*` images) are public. The App is published at the live link above; the owner confirmed the revised sidebar, legends, map layers, and ward ranking in incognito and reports teammate approval.
