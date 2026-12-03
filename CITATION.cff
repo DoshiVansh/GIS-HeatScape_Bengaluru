@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: >-
+  Cite the HeatScape Bengaluru student project team and include the release DOI
+  after the Zenodo record is published. No DOI has been assigned yet.
+title: >-
+  HeatScape Bengaluru: Mapping Land-Cover Proxies, Surface Heat, and Ward
+  Vulnerability (1995–2025)
+type: software
+authors:
+  - name: HeatScape Bengaluru student project team
+version: 1.0.0
+date-released: 2026-12-03
+repository-code: https://github.com/DoshiVansh/GIS-HeatScape_Bengaluru
+url: https://headscape-bengaluru.projects.earthengine.app/view/heatscape-bengaluru
+license: CC-BY-4.0
+abstract: >-
+  A cloud-to-database geospatial workflow and public dashboard for exploratory
+  analysis of land-cover proxies, Landsat surface temperature, spatial
+  clustering, driver associations, relative ward vulnerability, and
+  illustrative 2035 scenarios in Bengaluru. Independent land-cover accuracy
+  assessment was not completed; proxy and scenario limitations are documented
+  in the project report.

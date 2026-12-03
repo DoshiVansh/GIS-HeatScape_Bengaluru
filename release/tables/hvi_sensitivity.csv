@@ -1,0 +1,4 @@
+scenario,spearman_rho,baseline_top10_overlap
+exposure_heavy,0.9513434696626637,7
+sensitivity_heavy,0.9521739130434782,6
+capacity_heavy,0.9929019422391637,9
