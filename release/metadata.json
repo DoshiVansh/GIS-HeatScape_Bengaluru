@@ -1,0 +1,25 @@
+{
+  "title": "HeatScape Bengaluru: Derived Urban Land-Cover and Surface-Heat Outputs, 1995\u20132025",
+  "upload_type": "dataset",
+  "description": "Derived 500 m grid, ward screening, land-cover proxy summaries, Landsat surface-temperature summaries, spatial statistics, model results, scenario outputs, figures, and report for the HeatScape Bengaluru student project. Manual LULC reference labels and independent accuracy assessment were not completed; class-dependent outputs are provisional proxies. LST is surface skin temperature, HVI is relative, and 2035 outputs are illustrative statistical scenarios.",
+  "creators": [
+    {
+      "name": "HeatScape Bengaluru student project team",
+      "affiliation": "Add team institution and authors before Zenodo publication"
+    }
+  ],
+  "keywords": [
+    "Bengaluru",
+    "urban heat",
+    "land surface temperature",
+    "land-cover change",
+    "Google Earth Engine",
+    "PostGIS",
+    "spatial analysis"
+  ],
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-03",
+  "related_identifiers": [],
+  "notes": "Zenodo DOI pending owner publication. OSM-derived fields retain ODbL obligations; see README_dataset.md."
+}

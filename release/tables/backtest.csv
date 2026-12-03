@@ -1,0 +1,2 @@
+calibration,n_cells,expected_gain_cells,allocated_gain_cells,observed_gain_cells,spatial_cv_auc_suitability,kappa,fom,fom_random_mean_100,hits,misses,false_alarms,scale_m,interpretation
+2005-2015; apply to 2015-2025,3046,53,53,41,0.8873028710985966,0.864172106794306,0.044444444444444446,0.007263047845095531,4,37,49,500,"coarse-cell, proxy-LULC back-test; not pixel-scale validation"

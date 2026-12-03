@@ -74,3 +74,44 @@ make phase5-scenario
 The OSM `highway` query result is loaded in 5,000-feature chunks into a generic PostGIS geometry column, preserving its line, point, and polygon records. The scenario workflow uses the committed 500 m cell-year table because the 30 m LULC rasters remain in Earth Engine and are not downloaded locally. The 35 MB Phase 4 RF model is ignored by Git; if it is missing, recreate it with `make phase4-drivers` before `make phase5-scenario`.
 
 The Earth Engine App source is in `gee/04_dashboard_app.js`. Its nine required assets (`wards_hvi`, four `lulc_*` images, and four `lst_*` images) are public. The App is published at the live link above; the owner confirmed the revised sidebar, legends, map layers, and ward ranking in incognito and reports teammate approval.
+
+## Phase 6 results and release
+
+**Live dashboard:** [HeatScape Bengaluru Earth Engine App](https://headscape-bengaluru.projects.earthengine.app/view/heatscape-bengaluru)
+
+| Headline result | Value | Interpretation |
+|---|---:|---|
+| Proxy built class area, 1995 → 2025 | 68.4 → 161.8 km² | GHSL / spectral-rule classes; not independently validated |
+| Mean Landsat LST, 1995 → 2025 | 32.8 → 37.6 °C | Three-year Jan–Apr surface temperature composites; not air temperature |
+| 2025 Random Forest spatial CV | R² 0.782; RMSE 0.72 °C | Predictive association; not causal |
+| Highest baseline ward HVI | D.V Gundappa Ward (0.91) | Relative ranking, not health-outcome validated |
+
+### Figures
+
+![Four-epoch proxy land-cover maps](reports/figures/fig03_lulc_four_epochs.png)
+
+![Four-epoch Landsat surface-temperature maps](reports/figures/fig06_lst_four_epochs.png)
+
+![Ward Heat Vulnerability Index](reports/figures/fig12_hvi_map_top10.png)
+
+All 15 numbered figures and supplementary Figure 11b are in [`reports/figures/`](reports/figures/). Figure maps show 500 m cell summaries derived from the project outputs; original 30 m imagery remains hosted in Earth Engine.
+
+### Reproduction
+
+**Reproduction scope:** packaged tables, vectors, figures, and report can be inspected; figures regenerate from the repository outputs. Full reruns have external prerequisites: `make phase1`, `phase2`, `phase3`, and `phase4-grid` need authenticated Earth Engine access; Phase 2's supervised workflow additionally needs manual point files, which were not created. Phase 1 fetches ward/OSM sources. PostGIS stages need Docker, a database, and OSM input vectors; the complete OSM source vectors are not bundled. Start with `conda env create -f environment.yml`, `conda activate heatscape`, `python -m pip install -e . --no-deps`, copy `.env.example` to `.env`, and follow the relevant phase notes. The public App being viewable does not imply exports can be rerun without an authenticated GEE project.
+
+**Full-workflow reproduction:** requires Earth Engine authentication and project registration, current catalog access, OSM source vectors, Docker/PostGIS, and the Python stack. Manual labels were skipped for this submission, so the current LULC products are proxies and the supervised classification/accuracy gate is not complete.
+
+### Data, licenses, and limits
+
+- Landsat Collection 2 Level-2 surface temperature and reflectance are accessed through Earth Engine; surface temperature uses the USGS scale/offset and represents surface skin temperature ([USGS product notes](https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature)).
+- GHSL, WorldCover/Dynamic World, WorldPop, SRTM, and MODIS are catalogued in the Google Earth Engine Data Catalog; cite the collection-specific terms when reusing a source layer.
+- OpenStreetMap contributors are credited under the [ODbL](https://www.openstreetmap.org/copyright). OSM source vectors are not bundled in this release.
+- Ward boundaries are the 2025 GBA delimitation source identified in `config/config.yaml`; the same modern boundaries are applied retrospectively.
+- Negative SUHI from the current reference-ring definition is reported as anomalous and provisional. HVI is relative and unvalidated against health outcomes. The 2035 scenario is a coarse statistical association, not a physical forecast. See [phase notes](results/tables/phase3_notes.md), [Phase 4](results/tables/phase4_notes.md), and [Phase 5](results/tables/phase5_notes.md).
+
+### Citation and release status
+
+See [`CITATION.cff`](CITATION.cff) and [`reports/final_report.pdf`](reports/final_report.pdf). Zenodo DOI: **not yet assigned**; the release package is prepared locally and requires an owner upload and publication. Do not cite a DOI until Zenodo issues one.
+
+**Team:** student project team. Add agreed member names and contributions before submission; no individual roles are inferred here.

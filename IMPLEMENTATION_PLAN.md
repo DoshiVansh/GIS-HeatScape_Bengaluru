@@ -1127,7 +1127,7 @@ release/
 ```
 Include only derived data that you may redistribute (Landsat/WorldCover/DW derivatives are fine under their open licences, with attribution; OSM-derived layers carry **ODbL**: add attribution and note the licence in `README_dataset.md`). *HUMAN:* upload to Zenodo, publish, put the DOI in `README.md` and `CITATION.cff`.
 
-**T-6.5 Fresh-clone reproduction test (C or B).** On a clean machine/venv: clone → `.env` → `make setup` → place the `release/rasters` into `data/processed/rasters/` → run `make phase3 phase4 phase5` (phases that don't need GEE) → compare `results/metrics.json` keys with the committed one: all keys exist and numeric differences < 1e-6 for deterministic steps (accept tiny float differences). Document anything that failed and fix. Level-2 reproduction (GEE phases 1-2) is documented but requires a human with GEE access.
+**T-6.5 Fresh-clone reproduction test (C or B).** On a clean machine/venv, clone and install from `environment.yml`; regenerate the report figures from the released tables and GeoPackages. Then reproduce the local-only Phase 4 analysis from its committed feature table, and database/scenario steps only when the required OSM inputs and Docker/PostGIS are available. Earth Engine reductions in Phases 1–3 and Phase 4 grid extraction require an authenticated registered GEE project; Phase 2 supervised classification additionally requires manual reference points, which were skipped. Compare deterministic outputs with committed tables/metrics and document any unavailable inputs or differences. Do not describe the full workflow as GEE-free.
 
 **T-6.6 Demo rehearsal (ALL).** Follow the script in Part H.3 at least twice with a stopwatch; record a backup screen-capture video; freeze code **two days before the demo** (tag `demo-freeze`), allowing only text fixes afterwards.
 
@@ -1136,7 +1136,7 @@ Include only derived data that you may redistribute (Landsat/WorldCover/DW deriv
 
 ### GATE 6
 - Fresh-clone reproduction passes (T-6.5).
-- All figures regenerate from one command (`make phase6`).
+- All report figures and release artifacts regenerate from one command (`make phase6`) when the documented Conda, Pandoc, and XeLaTeX dependencies are installed.
 - Report contains no number absent from `metrics.json`/tables (spot-check 10 numbers).
 - Demo completed within 10 minutes twice; backup video exists.
 - Every row of the master checklist (Part I.1) is ticked or has a written reason.
@@ -1395,7 +1395,9 @@ Demo hygiene: open every tab beforehand, pre-click the App once to warm GEE, kee
 **Phase 3:** [ ] LST summary · [ ] SUHI · [ ] UTFVI · [ ] LST by class · [ ] correlations · [ ] MODIS check · [ ] notes · [ ] `phase-3-done`
 **Phase 4:** [ ] 500 m grid features · [ ] Moran + Gi* · [ ] chronic hotspots · [ ] VIF/OLS/RF spatial CV · [ ] SHAP · [ ] HVI + sensitivity · [ ] top-10 table · [ ] `phase-4-done`
 **Phase 5:** [x] schema + load · [x] indexes + timing · [x] Q1-Q4 · [x] Markov + suitability at 500 m · [x] back-test · [x] 2035 BAU + green · [x] ward HVI table exported · [x] share GEE assets · [x] revised App published + opens signed out · [x] teammate usability approval · [x] meaningful Phase 5 checks (6 pass) · [x] live App URL in README · [x] `phase-5-done` tag
-**Phase 6:** [ ] 15 figures · [ ] README with live links · [ ] report PDF · [ ] claim register · [ ] release package · [ ] Zenodo DOI · [ ] fresh-clone test · [ ] two timed rehearsals · [ ] backup video · [ ] `demo-freeze`
+**Phase 6:** [x] 15 numbered figures (+ supplementary Fig. 11b) · [x] README with live links · [x] report PDF · [x] claim register · [x] local release package · [ ] Zenodo DOI · [ ] fresh-clone reproduction · [ ] two timed rehearsals · [ ] backup video · [ ] `demo-freeze` / `phase-6-done`
+
+Phase 6 local artifacts are generated on branch `phase-6`: numbered figures plus supplementary Figure 11b, report PDF/source, claim register, README results, and release package. Zenodo publication, fresh-clone reproduction, named team contributions, timed rehearsals, backup recording, and final tags remain owner/team actions. The submission-deadline LULC proxy limitation and missing independent accuracy assessment remain explicit in all deliverables.
 
 ## I.2 `PROGRESS.md` line format
 
@@ -1410,13 +1412,13 @@ Demo hygiene: open every tab beforehand, pre-click the App once to warm GEE, kee
 [ ] T-1.4  Wait for composite/LST Earth Engine asset tasks; verify them with scripts/04_verify_gee_grid.py (Drive copies optional)   (owner: A)
 [ ] T-2.2  Digitise 100 pts/class for 1995 in sector NE → data/training_points/points_1995_NE.csv   (owner: C)
 [x] T-5.9  Revised public App confirmed in incognito; teammate approval recorded; URL in README.md   (owner: D)
-[x] T-6.4  Upload release/ to Zenodo; paste DOI in README.md and CITATION.cff   (owner: D)
+[ ] T-6.4  Replace placeholder creator metadata, upload release/ to Zenodo, publish, and add the issued DOI to README.md and CITATION.cff (owner: D)
 ```
 
 ## I.4 Reproducibility levels (state in README)
 
-- **Level 1, analysis reproducible:** from the released rasters and points, anyone can run `make phase3 phase4 phase5` (no GEE needed) and obtain the same tables and figures.
-- **Level 2, full reproducible:** requires a GEE account; `make phase1 phase2` regenerate rasters (subject to GEE catalog updates and manual label points, which are committed).
+- **Level 1, packaged-results reproducible:** regenerate the figures, report and release from the included summaries/GeoPackages; rerun local-only analysis stages when their released inputs exist. This does not regenerate the remote-sensing reductions or the complete OSM database load.
+- **Level 2, full workflow:** requires registered, authenticated Earth Engine access for imagery reductions/exports and Phase 4 grid extraction; OSM inputs and Docker/PostGIS for database stages. The supervised Phase 2 workflow additionally needs independent manual points, which were skipped for this submission. The current proxy outputs can be reproduced through the documented fallback path.
 
 ## I.5 `sql/schema.sql` (starting point)
 

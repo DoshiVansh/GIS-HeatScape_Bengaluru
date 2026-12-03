@@ -84,3 +84,16 @@ No additional GEE exports or browser actions are needed for Phase 4: the scripts
 | Gate 5 | Complete | Database/scenario outputs, six Phase 5 checks, public App, incognito visual check, teammate approval, and live README URL are complete. Phase 2's independent LULC accuracy gate remains incomplete and is documented as a project limitation. |
 
 Scenario adaptation: the original plan asked for 30 m pixel simulations, but those rasters remain in Earth Engine and are not downloaded. The implemented Markov/allocation scenario uses the available 500 m cell-year fractions; the small predicted green effect is reported as near zero rather than presented as a cooling benefit. Phase 2's separate supervised LULC accuracy gate remains incomplete.
+
+## Phase 6 progress
+
+| Task | Status | Evidence / next action |
+|---|---|---|
+| T-6.1 Figures | Complete locally | `scripts/60_make_figures.py` builds 15 numbered figures plus supplementary Figure 11b from result tables and GeoPackages. Map panels show 500 m summaries, not the hosted 30 m imagery. Figure 15 transparently states that independent LULC accuracy was not computed. |
+| T-6.2 README | Complete locally | Public App URL, three headline figures, metric table, setup/reproduction notes, licenses, and limitations are included. Zenodo DOI remains pending. |
+| T-6.3 Report and claim register | Complete locally | `reports/final_report.md`, PDF, and `reports/claim_register.csv` are generated from result tables and metrics. Pandoc and XeLaTeX are required to regenerate the PDF. |
+| T-6.4 Release package | Complete locally; publication pending | `scripts/61_build_release.py` generated a 50-file, 24.8 MB payload plus a 16.8 MB Zenodo-ready ZIP, with derived tables, selected vectors, figures, report, metadata, attribution notes, and SHA-256 checksums. All payload checksums and ZIP integrity pass. Raster imagery/raw OSM are not bundled. Owner must replace creator placeholder and publish on Zenodo. |
+| T-6.5 Fresh-clone reproduction | Pending owner run | Must be executed after commit from a fresh clone. GEE phases need an authenticated project; PostGIS phases need Docker. |
+| T-6.6 Demo rehearsal and freeze | Pending team | `reports/demo_script.md` is prepared. Team must assign speakers, rehearse twice, record backup video, then create final tags. |
+
+**Phase 6 status:** Local deliverables are complete and regenerated with `make phase6` in the `heatscape` Conda environment. The PDF contains 16 pages; the claim register covers the report's result and method claims. `git diff --check`, release payload checksums, ZIP hash, and ZIP integrity pass. The formal gate remains open until the owner completes Zenodo publication, fresh-clone reproduction after commit, two timed rehearsals, and backup capture; final Git tags follow those actions. No new Earth Engine task or screenshot is required for Phase 6.

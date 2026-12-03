@@ -1,0 +1,9 @@
+query_id,indexed,median_ms,plan_root_node,rows,repeats,warmup_discarded
+Q1,False,3.1064999999999996,Limit,10,5,True
+Q2,False,1.5190000000000001,Sort,8,5,True
+Q3,False,0.027,Limit,1,5,True
+Q4,False,0.042499999999999996,Sort,0,5,True
+Q1,True,3.0965,Limit,10,5,True
+Q2,True,1.3625,Sort,8,5,True
+Q3,True,0.038,Limit,1,5,True
+Q4,True,0.0215,Sort,0,5,True

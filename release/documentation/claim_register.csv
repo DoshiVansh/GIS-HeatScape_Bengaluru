@@ -1,0 +1,101 @@
+claim,value,source_file,source_key,script,verified_by
+Provisional built class area in 1995 (km2),68.4324,results/tables/area_by_class.csv,"year=1995, class=1, area_km2",scripts/60_make_figures.py,generated from existing project output
+Provisional tree class area in 1995 (km2),35.1108,results/tables/area_by_class.csv,"year=1995, class=2, area_km2",scripts/60_make_figures.py,generated from existing project output
+Mean Landsat LST 1995 (C),32.8124,results/tables/lst_summary.csv,"year=1995, mean_c",scripts/60_make_figures.py,generated from existing project output
+LST p5 1995 (C),28.3146,results/tables/lst_summary.csv,"year=1995, p5_c",scripts/60_make_figures.py,generated from existing project output
+LST p95 1995 (C),36.9367,results/tables/lst_summary.csv,"year=1995, p95_c",scripts/60_make_figures.py,generated from existing project output
+Proxy built-minus-tree LST 1995 (C),2.8716,results/tables/lst_by_class.csv,"year=1995, class=1 mean_lst_c minus class=2 mean_lst_c",scripts/60_make_figures.py,generated from existing project output
+LST-NDVI Pearson r 1995,-0.2848,results/tables/correlations.csv,"year=1995, pair=lst_ndvi, pearson_r",scripts/60_make_figures.py,generated from existing project output
+Global Moran I 1995,0.6693,results/tables/hotspot_summary.csv,"year=1995, moran_i",scripts/60_make_figures.py,generated from existing project output
+Moran permutation p 1995,0.001,results/tables/hotspot_summary.csv,"year=1995, moran_p_sim",scripts/60_make_figures.py,generated from existing project output
+Gi* hot95 cell count 1995,0,results/tables/hotspot_summary.csv,"year=1995, hot95_cells",scripts/60_make_figures.py,generated from existing project output
+Provisional built class area in 2005 (km2),103.5756,results/tables/area_by_class.csv,"year=2005, class=1, area_km2",scripts/60_make_figures.py,generated from existing project output
+Provisional tree class area in 2005 (km2),15.7257,results/tables/area_by_class.csv,"year=2005, class=2, area_km2",scripts/60_make_figures.py,generated from existing project output
+Mean Landsat LST 2005 (C),37.0365,results/tables/lst_summary.csv,"year=2005, mean_c",scripts/60_make_figures.py,generated from existing project output
+LST p5 2005 (C),31.9386,results/tables/lst_summary.csv,"year=2005, p5_c",scripts/60_make_figures.py,generated from existing project output
+LST p95 2005 (C),41.6868,results/tables/lst_summary.csv,"year=2005, p95_c",scripts/60_make_figures.py,generated from existing project output
+Proxy built-minus-tree LST 2005 (C),5.4624,results/tables/lst_by_class.csv,"year=2005, class=1 mean_lst_c minus class=2 mean_lst_c",scripts/60_make_figures.py,generated from existing project output
+LST-NDVI Pearson r 2005,-0.3105,results/tables/correlations.csv,"year=2005, pair=lst_ndvi, pearson_r",scripts/60_make_figures.py,generated from existing project output
+Global Moran I 2005,0.6190,results/tables/hotspot_summary.csv,"year=2005, moran_i",scripts/60_make_figures.py,generated from existing project output
+Moran permutation p 2005,0.001,results/tables/hotspot_summary.csv,"year=2005, moran_p_sim",scripts/60_make_figures.py,generated from existing project output
+Gi* hot95 cell count 2005,2,results/tables/hotspot_summary.csv,"year=2005, hot95_cells",scripts/60_make_figures.py,generated from existing project output
+Landsat vs MODIS RMSE 2005 (C),2.8387,results/tables/modis_check.csv,"year=2005, rmse_c",scripts/60_make_figures.py,generated from existing project output
+Landsat-MODIS sample count 2005,1830,results/tables/modis_check.csv,"year=2005, n_cells",scripts/60_make_figures.py,generated from existing project output
+Provisional built class area in 2015 (km2),151.3197,results/tables/area_by_class.csv,"year=2015, class=1, area_km2",scripts/60_make_figures.py,generated from existing project output
+Provisional tree class area in 2015 (km2),80.4834,results/tables/area_by_class.csv,"year=2015, class=2, area_km2",scripts/60_make_figures.py,generated from existing project output
+Mean Landsat LST 2015 (C),38.1879,results/tables/lst_summary.csv,"year=2015, mean_c",scripts/60_make_figures.py,generated from existing project output
+LST p5 2015 (C),34.0638,results/tables/lst_summary.csv,"year=2015, p5_c",scripts/60_make_figures.py,generated from existing project output
+LST p95 2015 (C),41.6857,results/tables/lst_summary.csv,"year=2015, p95_c",scripts/60_make_figures.py,generated from existing project output
+Proxy built-minus-tree LST 2015 (C),3.4311,results/tables/lst_by_class.csv,"year=2015, class=1 mean_lst_c minus class=2 mean_lst_c",scripts/60_make_figures.py,generated from existing project output
+LST-NDVI Pearson r 2015,-0.2616,results/tables/correlations.csv,"year=2015, pair=lst_ndvi, pearson_r",scripts/60_make_figures.py,generated from existing project output
+Global Moran I 2015,0.6557,results/tables/hotspot_summary.csv,"year=2015, moran_i",scripts/60_make_figures.py,generated from existing project output
+Moran permutation p 2015,0.001,results/tables/hotspot_summary.csv,"year=2015, moran_p_sim",scripts/60_make_figures.py,generated from existing project output
+Gi* hot95 cell count 2015,6,results/tables/hotspot_summary.csv,"year=2015, hot95_cells",scripts/60_make_figures.py,generated from existing project output
+Landsat vs MODIS RMSE 2015 (C),3.8675,results/tables/modis_check.csv,"year=2015, rmse_c",scripts/60_make_figures.py,generated from existing project output
+Landsat-MODIS sample count 2015,1830,results/tables/modis_check.csv,"year=2015, n_cells",scripts/60_make_figures.py,generated from existing project output
+Provisional built class area in 2025 (km2),161.8380,results/tables/area_by_class.csv,"year=2025, class=1, area_km2",scripts/60_make_figures.py,generated from existing project output
+Provisional tree class area in 2025 (km2),95.4324,results/tables/area_by_class.csv,"year=2025, class=2, area_km2",scripts/60_make_figures.py,generated from existing project output
+Mean Landsat LST 2025 (C),37.6364,results/tables/lst_summary.csv,"year=2025, mean_c",scripts/60_make_figures.py,generated from existing project output
+LST p5 2025 (C),34.0638,results/tables/lst_summary.csv,"year=2025, p5_c",scripts/60_make_figures.py,generated from existing project output
+LST p95 2025 (C),41.1879,results/tables/lst_summary.csv,"year=2025, p95_c",scripts/60_make_figures.py,generated from existing project output
+Proxy built-minus-tree LST 2025 (C),3.0964,results/tables/lst_by_class.csv,"year=2025, class=1 mean_lst_c minus class=2 mean_lst_c",scripts/60_make_figures.py,generated from existing project output
+LST-NDVI Pearson r 2025,-0.2301,results/tables/correlations.csv,"year=2025, pair=lst_ndvi, pearson_r",scripts/60_make_figures.py,generated from existing project output
+Global Moran I 2025,0.5379,results/tables/hotspot_summary.csv,"year=2025, moran_i",scripts/60_make_figures.py,generated from existing project output
+Moran permutation p 2025,0.001,results/tables/hotspot_summary.csv,"year=2025, moran_p_sim",scripts/60_make_figures.py,generated from existing project output
+Gi* hot95 cell count 2025,16,results/tables/hotspot_summary.csv,"year=2025, hot95_cells",scripts/60_make_figures.py,generated from existing project output
+Landsat vs MODIS RMSE 2025 (C),6.7371,results/tables/modis_check.csv,"year=2025, rmse_c",scripts/60_make_figures.py,generated from existing project output
+Landsat-MODIS sample count 2025,1830,results/tables/modis_check.csv,"year=2025, n_cells",scripts/60_make_figures.py,generated from existing project output
+OLS adjusted R2,0.78359,results/metrics.json,ols.adjusted_r2,scripts/60_make_figures.py,generated from existing project output
+OLS spatial CV mean R2,0.76636,results/tables/driver_cv.csv,"model=OLS, r2 mean",scripts/60_make_figures.py,generated from existing project output
+OLS spatial CV mean RMSE C,0.74425,results/tables/driver_cv.csv,"model=OLS, rmse_c mean",scripts/60_make_figures.py,generated from existing project output
+RandomForest spatial CV mean R2,0.78207,results/tables/driver_cv.csv,"model=RandomForest, r2 mean",scripts/60_make_figures.py,generated from existing project output
+RandomForest spatial CV mean RMSE C,0.71824,results/tables/driver_cv.csv,"model=RandomForest, rmse_c mean",scripts/60_make_figures.py,generated from existing project output
+HVI ward rank 1,D.V Gundappa Ward (HVI 0.9111),results/tables/hvi_top10.csv,"rank=1, ward_name, hvi",scripts/60_make_figures.py,generated from existing project output
+HVI ward rank 2,Hongasandra (HVI 0.9049),results/tables/hvi_top10.csv,"rank=2, ward_name, hvi",scripts/60_make_figures.py,generated from existing project output
+HVI ward rank 3,Govindapura (HVI 0.9002),results/tables/hvi_top10.csv,"rank=3, ward_name, hvi",scripts/60_make_figures.py,generated from existing project output
+HVI ward rank 4,Nagavara (HVI 0.8889),results/tables/hvi_top10.csv,"rank=4, ward_name, hvi",scripts/60_make_figures.py,generated from existing project output
+HVI ward rank 5,Swatantra Palya Ward (HVI 0.8857),results/tables/hvi_top10.csv,"rank=5, ward_name, hvi",scripts/60_make_figures.py,generated from existing project output
+HVI ward rank 6,Devarachikkanahalli (HVI 0.8784),results/tables/hvi_top10.csv,"rank=6, ward_name, hvi",scripts/60_make_figures.py,generated from existing project output
+HVI ward rank 7,Kadirenahalli (HVI 0.8686),results/tables/hvi_top10.csv,"rank=7, ward_name, hvi",scripts/60_make_figures.py,generated from existing project output
+HVI ward rank 8,Padarayanapura (HVI 0.8676),results/tables/hvi_top10.csv,"rank=8, ward_name, hvi",scripts/60_make_figures.py,generated from existing project output
+HVI ward rank 9,Thanisandra (HVI 0.8653),results/tables/hvi_top10.csv,"rank=9, ward_name, hvi",scripts/60_make_figures.py,generated from existing project output
+HVI ward rank 10,Vishwanatha Nagenahalli (HVI 0.8605),results/tables/hvi_top10.csv,"rank=10, ward_name, hvi",scripts/60_make_figures.py,generated from existing project output
+HVI sensitivity Spearman r exposure_heavy,0.9513,results/tables/hvi_sensitivity.csv,"scenario=exposure_heavy, spearman_rho",scripts/60_make_figures.py,generated from existing project output
+HVI sensitivity top-10 overlap exposure_heavy,7/10,results/tables/hvi_sensitivity.csv,"scenario=exposure_heavy, baseline_top10_overlap",scripts/60_make_figures.py,generated from existing project output
+HVI sensitivity Spearman r sensitivity_heavy,0.9522,results/tables/hvi_sensitivity.csv,"scenario=sensitivity_heavy, spearman_rho",scripts/60_make_figures.py,generated from existing project output
+HVI sensitivity top-10 overlap sensitivity_heavy,6/10,results/tables/hvi_sensitivity.csv,"scenario=sensitivity_heavy, baseline_top10_overlap",scripts/60_make_figures.py,generated from existing project output
+HVI sensitivity Spearman r capacity_heavy,0.9929,results/tables/hvi_sensitivity.csv,"scenario=capacity_heavy, spearman_rho",scripts/60_make_figures.py,generated from existing project output
+HVI sensitivity top-10 overlap capacity_heavy,9/10,results/tables/hvi_sensitivity.csv,"scenario=capacity_heavy, baseline_top10_overlap",scripts/60_make_figures.py,generated from existing project output
+2035 BAU built area (km2),153.8250,results/tables/scenario_2035.csv,"scenario=bau, built_km2",scripts/60_make_figures.py,generated from existing project output
+2035 BAU modelled delta LST (C),-0.000938,results/tables/scenario_2035.csv,"scenario=bau, mean_dLST_c",scripts/60_make_figures.py,generated from existing project output
+2035 green20 modelled delta LST (C),-0.000988,results/tables/scenario_2035.csv,"scenario=green_20, mean_dLST_c",scripts/60_make_figures.py,generated from existing project output
+Back-test Figure of Merit,0.044444444444444446,results/tables/backtest.csv,fom,scripts/60_make_figures.py,generated from existing project output
+Provisional SUHI 1995 (C),-2.00288,results/tables/suhi.csv,"year=1995, suhi_c",scripts/60_make_figures.py,generated from existing project output
+Provisional SUHI 2005 (C),-2.08068,results/tables/suhi.csv,"year=2005, suhi_c",scripts/60_make_figures.py,generated from existing project output
+Provisional SUHI 2015 (C),-1.90902,results/tables/suhi.csv,"year=2015, suhi_c",scripts/60_make_figures.py,generated from existing project output
+Provisional SUHI 2025 (C),-0.97863,results/tables/suhi.csv,"year=2025, suhi_c",scripts/60_make_figures.py,generated from existing project output
+Landsat-MODIS Pearson r 2005,0.63906,results/tables/modis_check.csv,"year=2005, pearson_r",scripts/60_make_figures.py,generated from existing project output
+Landsat-MODIS bias 2005 (C),2.26522,results/tables/modis_check.csv,"year=2005, bias_landsat_minus_modis_c",scripts/60_make_figures.py,generated from existing project output
+Landsat-MODIS Pearson r 2015,0.77312,results/tables/modis_check.csv,"year=2015, pearson_r",scripts/60_make_figures.py,generated from existing project output
+Landsat-MODIS bias 2015 (C),3.68368,results/tables/modis_check.csv,"year=2015, bias_landsat_minus_modis_c",scripts/60_make_figures.py,generated from existing project output
+Landsat-MODIS Pearson r 2025,0.70112,results/tables/modis_check.csv,"year=2025, pearson_r",scripts/60_make_figures.py,generated from existing project output
+Landsat-MODIS bias 2025 (C),6.64172,results/tables/modis_check.csv,"year=2025, bias_landsat_minus_modis_c",scripts/60_make_figures.py,generated from existing project output
+Analysis wards,369,results/metrics.json,n_wards,scripts/60_make_figures.py,generated from existing project output
+500 m grid cells,3046,results/metrics.json,grid.n_cells,scripts/60_make_figures.py,generated from existing project output
+Core AOI area km2,717.2096,results/metrics.json,aoi_core_area_km2,scripts/60_make_figures.py,generated from existing project output
+Phase 3 check count passed,9,PROGRESS.md,T-3.7 output checks passed (owner-reported run),owner run; scripts/60_make_figures.py,owner-reported terminal output; documented in PROGRESS.md
+Phase 4 automated check count passed,8,PROGRESS.md,Gate 4 verification entry (owner-reported run),owner run; scripts/60_make_figures.py,owner-reported terminal output; documented in PROGRESS.md
+Phase 5 check count passed,6,PROGRESS.md,Gate 5 verification entry (owner-reported run),owner run; scripts/60_make_figures.py,owner-reported terminal output; documented in PROGRESS.md
+PostGIS Q1 median without GiST (ms),3.1065,results/tables/db_timing.csv,"query_id=Q1, indexed=false, median_ms",scripts/60_make_figures.py,generated from existing project output
+PostGIS Q1 median with GiST (ms),3.0965,results/tables/db_timing.csv,"query_id=Q1, indexed=true, median_ms",scripts/60_make_figures.py,generated from existing project output
+PostGIS Q2 median without GiST (ms),1.5190,results/tables/db_timing.csv,"query_id=Q2, indexed=false, median_ms",scripts/60_make_figures.py,generated from existing project output
+PostGIS Q2 median with GiST (ms),1.3625,results/tables/db_timing.csv,"query_id=Q2, indexed=true, median_ms",scripts/60_make_figures.py,generated from existing project output
+Nominal epoch set,"1995, 2005, 2015, 2025",config/config.yaml,epochs keys,scripts/60_make_figures.py,generated from existing project output
+LULC class count,5,config/config.yaml,lulc.classes,scripts/60_make_figures.py,generated from existing project output
+Landsat pixel size (m),30,config/config.yaml,pixel_size_m,scripts/60_make_figures.py,generated from existing project output
+Analysis grid cell size (m),500,config/config.yaml,grid.cell_size_m,scripts/60_make_figures.py,generated from existing project output
+Satellite analysis buffer (km),8,config/config.yaml,aoi.buffer_km,scripts/60_make_figures.py,generated from existing project output
+GHSL built threshold (m2 per native cell),5000,config/config.yaml,lulc.proxy_thresholds.ghsl_built_surface_min_m2,scripts/60_make_figures.py,generated from existing project output
+Spatial CV block size (m),5000,src/heatscape/drivers.py,spatial_groups default block_m,scripts/60_make_figures.py,generated from existing project output
+Spatial CV fold count,5,config/config.yaml,drivers.cv_folds,scripts/60_make_figures.py,generated from existing project output
+Landsat dry-season months,"1, 4",config/config.yaml,season.months,scripts/60_make_figures.py,generated from existing project output

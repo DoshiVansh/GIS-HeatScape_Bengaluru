@@ -29,3 +29,10 @@
 - [x] T-5.9 Owner reports teammate approval of the public dashboard; live URL added to README.
 - [x] T-5.10 Optional local Streamlit companion implemented in `app/streamlit_app.py`; `make dashboard-local` runs it.
 - [x] Gate 5 complete: database/scenario workflows, public App, teammate approval, live URL, and six Phase 5 checks passed. The Phase 2 independent LULC accuracy gate remains a separate limitation.
+
+## Phase 6 owner actions
+
+- [ ] T-6.4 Review `release/metadata.json`, replace placeholder creator/institution details, upload `release/HeatScape_Bengaluru_v1.0.0.zip` to Zenodo, publish, then add the issued DOI to README.md and CITATION.cff.
+- [ ] T-6.5 After this branch is committed, use a fresh clone and clean Conda environment to reproduce the documented local workflows; record any missing inputs or differences.
+- [ ] T-6.6 Assign demo presenters, rehearse `reports/demo_script.md` twice with a timer, and save a backup screen recording outside Git if the file is large.
+- [ ] T-6.6 Create `demo-freeze` and `phase-6-done` tags only after the remaining gate items are actually complete.
