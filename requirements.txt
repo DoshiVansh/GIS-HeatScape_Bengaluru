@@ -4,6 +4,7 @@ numpy
 scipy
 pandas
 geopandas
+pyogrio
 shapely
 pyproj
 rasterio

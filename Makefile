@@ -1,7 +1,7 @@
 PY ?= python
 PHASE ?=
 
-.PHONY: setup lint db-up db-down check phase0 phase1 phase2-prepare phase2 phase2-evaluate phase2-auto-fallback phase3 phase3-lst phase3-landcover phase4 phase5 phase6
+.PHONY: setup lint db-up db-down check phase0 phase1 phase2-prepare phase2 phase2-evaluate phase2-auto-fallback phase3 phase3-lst phase3-landcover phase4 phase4-grid phase4-hotspots phase4-drivers phase4-hvi phase5 phase6
 
 setup:
 	$(PY) -m pip install -e . --no-deps
@@ -24,7 +24,7 @@ check:
 	 1) $(PY) -m pytest -q tests/test_grid_alignment.py && $(PY) scripts/04_verify_gee_grid.py ;; \
 	 2) $(PY) -m pytest -q tests/test_grid_alignment.py tests/test_lulc_outputs.py ;; \
 	 3) $(PY) -m pytest -q tests/test_lst_outputs.py ;; \
-	 4) $(PY) -m pytest -q tests/test_grid_features.py tests/test_hotspots.py tests/test_hvi.py ;; \
+	 4) $(PY) -m pytest -q tests/test_grid_features.py tests/test_hotspots.py tests/test_hvi.py && $(PY) scripts/44_validate_phase4_outputs.py ;; \
 	 5) $(PY) -m pytest -q tests/test_scenario.py ;; \
 	 6) $(PY) -m pytest -q ;; \
 	 *) $(PY) -m pytest -q ;; \
@@ -55,7 +55,19 @@ phase3-landcover:
 	$(PY) scripts/30_lst_uhi.py && $(PY) scripts/31_class_lst_corr.py
 
 phase4:
-	$(PY) scripts/40_build_grid_features.py && $(PY) scripts/41_hotspots.py && $(PY) scripts/42_drivers_rf_shap.py && $(PY) scripts/43_hvi.py
+	$(MAKE) phase4-grid && $(MAKE) phase4-hotspots && $(MAKE) phase4-drivers && $(MAKE) phase4-hvi
+
+phase4-grid:
+	$(PY) scripts/40_build_grid_features.py --chunk-size 100
+
+phase4-hotspots:
+	$(PY) scripts/41_hotspots.py
+
+phase4-drivers:
+	$(PY) scripts/42_drivers_rf_shap.py
+
+phase4-hvi:
+	$(PY) scripts/43_hvi.py
 
 phase5:
 	$(PY) scripts/50_load_postgis.py && $(PY) scripts/51_index_benchmark.py && $(PY) scripts/52_scenario_2035.py

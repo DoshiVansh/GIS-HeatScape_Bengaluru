@@ -11,6 +11,7 @@ dependencies:
   - scipy
   - pandas
   - geopandas
+  - pyogrio
   - shapely
   - pyproj
   - rasterio

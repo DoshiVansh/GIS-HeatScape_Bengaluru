@@ -53,3 +53,17 @@
 | T-3.7 Output checks | Passed | Owner ran `make check PHASE=3`: 9 passed. |
 
 Phase 3 analyses and UTFVI exports are complete; `make check PHASE=3` passed (9 tests). Owner reports the outputs look good. Interpretive limitations and anomalous negative SUHI are recorded in `results/tables/phase3_notes.md`. Phase 3 is complete as a deadline fallback analysis; the Phase 2 supervised accuracy gate remains incomplete, so class-dependent findings remain provisional.
+
+## Phase 4 progress
+
+| Task | Status | Evidence / next action |
+|---|---|---|
+| T-4.1 500 m grid and zonal features | Complete | Owner reran `make phase4-grid`; it wrote 3,046 clipped cells and 12,184 cell-year rows (3,046 per year), dropped 0 rows, and populated LST, index, class fractions, valid fraction, terrain, WorldPop, OSM road density, and distances to water/parks. Local inspection found no duplicate cell/year rows or missing valid-fraction/OSM fields. All reported LST valid fractions are 1.0; class fractions passed the script's sum-to-one check. |
+| T-4.2 Moran/Gi* and chronic hotspots | Run complete | Owner ran the script with 999 permutations. Moran's I / permutation p: 1995 0.6693/0.001; 2005 0.6190/0.001; 2015 0.6557/0.001; 2025 0.5379/0.001. Gi* hot95+ cell counts: 0, 2, 6, 16; chronic hotspots (hot95+ in all four epochs): 0. No islands needed repair. PySAL warned that with row-standardized weights and `star=True`, the default self-weight equals the largest neighbor weight in each row; calculation completed under that documented assumption. |
+| T-4.3 Driver model | Run complete | Owner ran the 2025 model: OLS spatial CV R²=0.766, RMSE=0.74 °C, adjusted R²=0.784; RF spatial CV R²=0.782, RMSE=0.72 °C. Top mean-absolute SHAP features: NDBI, NDVI, built fraction, population density, road density. Outputs include `vif.csv`, `driver_cv.csv`, `shap_importance.csv`, and `rf_lst_driver.joblib`. RF improves slightly over OLS; interpret as predictive associations, with correlated spectral/LULC features and provisional proxy classes. |
+| T-4.4 Ward HVI | Run complete | Owner ran `make phase4-hvi` with grid/ward overlap-area weighting; the output GeoPackage contains all 369 wards and baseline/sensitivity rankings. Baseline top 10 IDs: 71, 125, 110, 246, 331, 78, 165, 262, 334, 358. Rank Spearman ρ vs baseline / top-10 overlap: exposure-heavy 0.951/7, sensitivity-heavy 0.952/6, capacity-heavy 0.993/9. |
+| Gate 4 | Passed for the implemented Phase 4 workflow | `conda run -n heatscape make check PHASE=4`: 8 passed; generated-output validation passed for 12,184 cell-year rows, 3,046 grid cells, and 369 wards. HVI was rerun and `hvi_top10.csv`, `hvi_sensitivity.csv`, and ward scores/ranks were unchanged. |
+
+No additional GEE exports or browser actions are needed for Phase 4: the scripts read existing raster assets and return compact summaries. Phase 4 consumes the unvalidated GHSL/index-rule LULC maps because Phase 2 manual labels were skipped; class fractions and findings that depend on them remain provisional. Gi* uses PySAL's default self-weight assumption for row-standardized weights, local tests have multiple-testing risk, and HVI is a relative index without health-outcome validation. See `results/tables/phase4_notes.md` for methods, results, and interpretation limits.
+
+**Phase 4 status: complete.** The Phase 4 analysis tasks and Gate 4 checks are complete. This does not close the separate Phase 2 supervised LULC accuracy gate; report proxy LULC-dependent conclusions with that limitation.
